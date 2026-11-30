@@ -1,0 +1,1466 @@
+{
+  "01-01": {
+    "verse": "Philippians 1:20",
+    "reading": "Genesis 1-3; Matthew 1"
+  },
+  "01-02": {
+    "verse": "Hebrews 11:8",
+    "reading": "Genesis 4-6; Matthew 2"
+  },
+  "01-03": {
+    "verse": "Psalm 97:2",
+    "reading": "Genesis 7-9; Matthew 3"
+  },
+  "01-04": {
+    "verse": "John 13:37",
+    "reading": "Genesis 10-12; Matthew 4"
+  },
+  "01-05": {
+    "verse": "John 13:36",
+    "reading": "Genesis 13-15; Matthew 5:1-26"
+  },
+  "01-06": {
+    "verse": "Genesis 12:8",
+    "reading": "Genesis 16-17; Matthew 5:27-48"
+  },
+  "01-07": {
+    "verse": "John 14:9",
+    "reading": "Genesis 18-19; Matthew 6:1-18"
+  },
+  "01-08": {
+    "verse": "Genesis 22:9",
+    "reading": "Genesis 20-22; Matthew 6:19-34"
+  },
+  "01-09": {
+    "verse": "1 Thessalonians 5:23",
+    "reading": "Genesis 23-24; Matthew 7"
+  },
+  "01-10": {
+    "verse": "Acts 26:18",
+    "reading": "Genesis 25-26; Matthew 8:1-17"
+  },
+  "01-11": {
+    "verse": "Luke 23:26",
+    "reading": "Genesis 27-28; Matthew 8:18-34"
+  },
+  "01-12": {
+    "verse": "Mark 4:34",
+    "reading": "Genesis 29-30; Matthew 9:1-17"
+  },
+  "01-13": {
+    "verse": "Mark 4:10",
+    "reading": "Genesis 31-32; Matthew 9:18-38"
+  },
+  "01-14": {
+    "verse": "Isaiah 6:8",
+    "reading": "Genesis 33-35; Matthew 10:1-20"
+  },
+  "01-15": {
+    "verse": "Romans 6:4",
+    "reading": "Genesis 36-38; Matthew 10:21-42"
+  },
+  "01-16": {
+    "verse": "Isaiah 6:8",
+    "reading": "Genesis 39-40; Matthew 11"
+  },
+  "01-17": {
+    "verse": "Galatians 1:15-16",
+    "reading": "Genesis 41-42; Matthew 12:1-23"
+  },
+  "01-18": {
+    "verse": "John 20:28",
+    "reading": "Genesis 43-45; Matthew 12:24-50"
+  },
+  "01-19": {
+    "verse": "Genesis 15:12",
+    "reading": "Genesis 46-48; Matthew 13:1-30"
+  },
+  "01-20": {
+    "verse": "John 3:3",
+    "reading": "Genesis 49-50; Matthew 13:31-58"
+  },
+  "01-21": {
+    "verse": "Jeremiah 2:2",
+    "reading": "Exodus 1-3; Matthew 14:1-21"
+  },
+  "01-22": {
+    "verse": "Isaiah 45:22",
+    "reading": "Exodus 4-6; Matthew 14:22-36"
+  },
+  "01-23": {
+    "verse": "2 Corinthians 3:18",
+    "reading": "Exodus 7-8; Matthew 15:1-20"
+  },
+  "01-24": {
+    "verse": "Acts 26:16",
+    "reading": "Exodus 9-11; Matthew 15:21-39"
+  },
+  "01-25": {
+    "verse": "Galatians 1:15",
+    "reading": "Exodus 12-13; Matthew 16"
+  },
+  "01-26": {
+    "verse": "Matthew 6:30",
+    "reading": "Exodus 14-15; Matthew 17"
+  },
+  "01-27": {
+    "verse": "Matthew 6:25",
+    "reading": "Exodus 16-18; Matthew 18:1-20"
+  },
+  "01-28": {
+    "verse": "Acts 26:14",
+    "reading": "Exodus 19-20; Matthew 18:21-35"
+  },
+  "01-29": {
+    "verse": "Acts 26:15",
+    "reading": "Exodus 21-22; Matthew 19"
+  },
+  "01-30": {
+    "verse": "1 Samuel 3:15",
+    "reading": "Exodus 23-24; Matthew 20:1-16"
+  },
+  "01-31": {
+    "verse": "Romans 1:1",
+    "reading": "Exodus 25-26; Matthew 20:17-34"
+  },
+  "02-01": {
+    "verse": "1 Corinthians 1:17",
+    "reading": "Exodus 27-28; Matthew 21:1-22"
+  },
+  "02-02": {
+    "verse": "1 Corinthians 9:16",
+    "reading": "Exodus 29-30; Matthew 21:23-46"
+  },
+  "02-03": {
+    "verse": "1 Corinthians 4:9-13",
+    "reading": "Exodus 31-33; Matthew 22:1-22"
+  },
+  "02-04": {
+    "verse": "2 Corinthians 5:14",
+    "reading": "Exodus 34-35; Matthew 22:23-46"
+  },
+  "02-05": {
+    "verse": "Philippians 2:17",
+    "reading": "Exodus 36-38; Matthew 23:1-22"
+  },
+  "02-06": {
+    "verse": "2 Timothy 4:6",
+    "reading": "Exodus 39-40; Matthew 23:23-39"
+  },
+  "02-07": {
+    "verse": "Luke 24:21",
+    "reading": "Leviticus 1-3; Matthew 24:1-28"
+  },
+  "02-08": {
+    "verse": "1 Thessalonians 5:23-24",
+    "reading": "Leviticus 4-5; Matthew 24:29-51"
+  },
+  "02-09": {
+    "verse": "Isaiah 40:28",
+    "reading": "Leviticus 6-7; Matthew 25:1-30"
+  },
+  "02-10": {
+    "verse": "Isaiah 40:26",
+    "reading": "Leviticus 8-10; Matthew 25:31-46"
+  },
+  "02-11": {
+    "verse": "Isaiah 26:3",
+    "reading": "Leviticus 11-12; Matthew 26:1-25"
+  },
+  "02-12": {
+    "verse": "Exodus 20:19",
+    "reading": "Leviticus 13; Matthew 26:26-50"
+  },
+  "02-13": {
+    "verse": "1 Samuel 3:10",
+    "reading": "Leviticus 14; Matthew 26:51-75"
+  },
+  "02-14": {
+    "verse": "Matthew 10:27",
+    "reading": "Leviticus 15-16; Matthew 27:1-26"
+  },
+  "02-15": {
+    "verse": "Romans 14:7.",
+    "reading": "Leviticus 17-18; Matthew 27:27-50"
+  },
+  "02-16": {
+    "verse": "Ephesians 5:14",
+    "reading": "Leviticus 19-20; Matthew 27:51-66"
+  },
+  "02-17": {
+    "verse": "1 Kings 19:5",
+    "reading": "Leviticus 21-22; Matthew 28"
+  },
+  "02-18": {
+    "verse": "Matthew 26:46",
+    "reading": "Leviticus 23-24; Mark 1:1-22"
+  },
+  "02-19": {
+    "verse": "Isaiah 60:1",
+    "reading": "Leviticus 25; Mark 1:23-45"
+  },
+  "02-20": {
+    "verse": "John 14:31",
+    "reading": "Leviticus 26-27; Mark 2"
+  },
+  "02-21": {
+    "verse": "Mark 14:6",
+    "reading": "Numbers 1-3; Mark 3"
+  },
+  "02-22": {
+    "verse": "Psalm 46:10",
+    "reading": "Numbers 4-6; Mark 4:1-20"
+  },
+  "02-23": {
+    "verse": "Matthew 20:28",
+    "reading": "Numbers 7-8; Mark 4:21-41"
+  },
+  "02-24": {
+    "verse": "2 Corinthians 12:15",
+    "reading": "Numbers 9-11; Mark 5:1-20"
+  },
+  "02-25": {
+    "verse": "2 Corinthians 12:15",
+    "reading": "Numbers 12-14; Mark 5:21-43"
+  },
+  "02-26": {
+    "verse": "John 4:11",
+    "reading": "Numbers 15-16; Mark 6:1-29"
+  },
+  "02-27": {
+    "verse": "John 4:11",
+    "reading": "Numbers 17-19; Mark 6:30-56"
+  },
+  "02-28": {
+    "verse": "John 16:30-31",
+    "reading": "Numbers 20-22; Mark 7:1-13"
+  },
+  "02-29": {
+    "verse": "Luke 18:41",
+    "reading": "Numbers 20-22; Mark 7:1-13"
+  },
+  "03-01": {
+    "verse": "John 21:17",
+    "reading": "Numbers 23-25; Mark 7:14-37"
+  },
+  "03-02": {
+    "verse": "John 21:17",
+    "reading": "Numbers 26-27; Mark 8:1-21"
+  },
+  "03-03": {
+    "verse": "John 21:17",
+    "reading": "Numbers 28-30; Mark 8:22-38"
+  },
+  "03-04": {
+    "verse": "Acts 20:24",
+    "reading": "Numbers 31-33; Mark 9:1-29"
+  },
+  "03-05": {
+    "verse": "Acts 20:24",
+    "reading": "Numbers 34-36; Mark 9:30-50"
+  },
+  "03-06": {
+    "verse": "2 Corinthians 6:4",
+    "reading": "Deuteronomy 1-2; Mark 10:1-31"
+  },
+  "03-07": {
+    "verse": "Romans 8:37",
+    "reading": "Deuteronomy 3-4; Mark 10:32-52"
+  },
+  "03-08": {
+    "verse": "Galatians 2:20",
+    "reading": "Deuteronomy 5-7; Mark 11:1-18"
+  },
+  "03-09": {
+    "verse": "John 6:67",
+    "reading": "Deuteronomy 8-10; Mark 11:19-33"
+  },
+  "03-10": {
+    "verse": "2 Timothy 4:2",
+    "reading": "Deuteronomy 11-13; Mark 12:1-27"
+  },
+  "03-11": {
+    "verse": "Acts 26:19",
+    "reading": "Deuteronomy 14-16; Mark 12:28-44"
+  },
+  "03-12": {
+    "verse": "Mark 10:28",
+    "reading": "Deuteronomy 17-19; Mark 13:1-20"
+  },
+  "03-13": {
+    "verse": "John 3:16",
+    "reading": "Deuteronomy 20-22; Mark 13:21-37"
+  },
+  "03-14": {
+    "verse": "Romans 6:16",
+    "reading": "Deuteronomy 23-25; Mark 14:1-26"
+  },
+  "03-15": {
+    "verse": "Mark 10:32",
+    "reading": "Deuteronomy 26-27; Mark 14:27-53"
+  },
+  "03-16": {
+    "verse": "2 Corinthians 5:10",
+    "reading": "Deuteronomy 28-29; Mark 14:54-72"
+  },
+  "03-17": {
+    "verse": "2 Corinthians 5:9",
+    "reading": "Deuteronomy 30-31; Mark 15:1-25"
+  },
+  "03-18": {
+    "verse": "2 Corinthians 7:1",
+    "reading": "Deuteronomy 32-34; Mark 15:26-47"
+  },
+  "03-19": {
+    "verse": "Hebrews 11:8",
+    "reading": "Joshua 1-3; Mark 16"
+  },
+  "03-20": {
+    "verse": "Genesis 18:17",
+    "reading": "Joshua 4-6; Luke 1:1-20"
+  },
+  "03-21": {
+    "verse": "Galatians 2:20",
+    "reading": "Joshua 7-9; Luke 1:21-38"
+  },
+  "03-22": {
+    "verse": "Luke 24:32",
+    "reading": "Joshua 10-12; Luke 1:39-56"
+  },
+  "03-23": {
+    "verse": "1 Corinthians 3:3",
+    "reading": "Joshua 13-15; Luke 1:57-80"
+  },
+  "03-24": {
+    "verse": "John 3:30",
+    "reading": "Joshua 16-18; Luke 2:1-24"
+  },
+  "03-25": {
+    "verse": "John 3:29",
+    "reading": "Joshua 19-21; Luke 2:25-52"
+  },
+  "03-26": {
+    "verse": "Matthew 5:8",
+    "reading": "Joshua 22-24; Luke 3"
+  },
+  "03-27": {
+    "verse": "Revelation 4:1",
+    "reading": "Judges 1-3; Luke 4:1-30"
+  },
+  "03-28": {
+    "verse": "John 11:7-8",
+    "reading": "Judges 4-6; Luke 4:31-44"
+  },
+  "03-29": {
+    "verse": "Luke 12:40",
+    "reading": "Judges 7-8; Luke 5:1-16"
+  },
+  "03-30": {
+    "verse": "Isaiah 59:16",
+    "reading": "Judges 9-10; Luke 5:17-39"
+  },
+  "03-31": {
+    "verse": "1 John 5:16",
+    "reading": "Judges 11-12; Luke 6:1-26"
+  },
+  "04-01": {
+    "verse": "Romans 8:34,27",
+    "reading": "Judges 13-15; Luke 6:27-49"
+  },
+  "04-02": {
+    "verse": "Acts 9:17",
+    "reading": "Judges 16-18; Luke 7:1-30"
+  },
+  "04-03": {
+    "verse": "Luke 19:42",
+    "reading": "Judges 19-21; Luke 7:31-50"
+  },
+  "04-04": {
+    "verse": "John 16:32",
+    "reading": "Ruth 1-4; Luke 8:1-25"
+  },
+  "04-05": {
+    "verse": "Matthew 26:36,38",
+    "reading": "1 Samuel 1-3; Luke 8:26-56"
+  },
+  "04-06": {
+    "verse": "1 Peter 2:24",
+    "reading": "1 Samuel 4-6; Luke 9:1-17"
+  },
+  "04-07": {
+    "verse": "Mark 9:9",
+    "reading": "1 Samuel 7-9; Luke 9:18-36"
+  },
+  "04-08": {
+    "verse": "Luke 24:26",
+    "reading": "1 Samuel 10-12; Luke 9:37-62"
+  },
+  "04-09": {
+    "verse": "Mark 16:12",
+    "reading": "1 Samuel 13-14; Luke 10:1-24"
+  },
+  "04-10": {
+    "verse": "Romans 6:6",
+    "reading": "1 Samuel 15-16; Luke 10:25-42"
+  },
+  "04-11": {
+    "verse": "Romans 6:5",
+    "reading": "1 Samuel 17-18; Luke 11:1-28"
+  },
+  "04-12": {
+    "verse": "Romans 6:9-11",
+    "reading": "1 Samuel 19-21; Luke 11:29-54"
+  },
+  "04-13": {
+    "verse": "Psalm 55:22",
+    "reading": "1 Samuel 22-24; Luke 12:1-31"
+  },
+  "04-14": {
+    "verse": "Matthew 11:29",
+    "reading": "1 Samuel 25-26; Luke 12:32-59"
+  },
+  "04-15": {
+    "verse": "2 Chronicles 15:17",
+    "reading": "1 Samuel 27-29; Luke 13:1-22"
+  },
+  "04-16": {
+    "verse": "John 12:36",
+    "reading": "1 Samuel 30-31; Luke 13:23-35"
+  },
+  "04-17": {
+    "verse": "John 21:7",
+    "reading": "2 Samuel 1-2; Luke 14:1-24"
+  },
+  "04-18": {
+    "verse": "Exodus 3:4",
+    "reading": "2 Samuel 3-5; Luke 14:25-35"
+  },
+  "04-19": {
+    "verse": "1 Kings 2:28",
+    "reading": "2 Samuel 6-8; Luke 15:1-10"
+  },
+  "04-20": {
+    "verse": "Matthew 25:15",
+    "reading": "2 Samuel 9-11; Luke 15:11-32"
+  },
+  "04-21": {
+    "verse": "John 14:9",
+    "reading": "2 Samuel 12-13; Luke 16"
+  },
+  "04-22": {
+    "verse": "2 Corinthians 3:18",
+    "reading": "2 Samuel 14-15; Luke 17:1-19"
+  },
+  "04-23": {
+    "verse": "1 Corinthians 3:9",
+    "reading": "2 Samuel 16-18; Luke 17:20-37"
+  },
+  "04-24": {
+    "verse": "Luke 10:20",
+    "reading": "2 Samuel 19-20; Luke 18:1-23"
+  },
+  "04-25": {
+    "verse": "2 Timothy 4:2",
+    "reading": "2 Samuel 21-22; Luke 18:24-43"
+  },
+  "04-26": {
+    "verse": "Genesis 22:2",
+    "reading": "2 Samuel 23-24; Luke 19:1-27"
+  },
+  "04-27": {
+    "verse": "Jeremiah 45:5",
+    "reading": "1 Kings 1-2; Luke 19:28-48"
+  },
+  "04-28": {
+    "verse": "Jeremiah 45:5",
+    "reading": "1 Kings 3-5; Luke 20:1-26"
+  },
+  "04-29": {
+    "verse": "1 John 3:2",
+    "reading": "1 Kings 6-7; Luke 20:27-47"
+  },
+  "04-30": {
+    "verse": "1 Corinthians 13:4-8",
+    "reading": "1 Kings 8-9; Luke 21:1-19"
+  },
+  "05-01": {
+    "verse": "2 Corinthians 5:7",
+    "reading": "1 Kings 10-11; Luke 21:20-38"
+  },
+  "05-02": {
+    "verse": "Habakkuk 2:3",
+    "reading": "1 Kings 12-13; Luke 22:1-20"
+  },
+  "05-03": {
+    "verse": "Ephesians 6:18",
+    "reading": "1 Kings 14-15; Luke 22:21-46"
+  },
+  "05-04": {
+    "verse": "Hebrews 10:19",
+    "reading": "1 Kings 16-18; Luke 22:47-71"
+  },
+  "05-05": {
+    "verse": "1 Peter 4:17",
+    "reading": "1 Kings 19-20; Luke 23:1-25"
+  },
+  "05-06": {
+    "verse": "Galatians 5:1",
+    "reading": "1 Kings 21-22; Luke 23:26-56"
+  },
+  "05-07": {
+    "verse": "Luke 14:28",
+    "reading": "2 Kings 1-3; Luke 24:1-35"
+  },
+  "05-08": {
+    "verse": "Revelation 3:10",
+    "reading": "2 Kings 4-6; Luke 24:36-53"
+  },
+  "05-09": {
+    "verse": "Proverbs 29:18",
+    "reading": "2 Kings 7-9; John 1:1-28"
+  },
+  "05-10": {
+    "verse": "2 Peter 1:5",
+    "reading": "2 Kings 10-12; John 1:29-51"
+  },
+  "05-11": {
+    "verse": "2 Peter 1:5, 7",
+    "reading": "2 Kings 13-14; John 2"
+  },
+  "05-12": {
+    "verse": "2 Peter 1:8",
+    "reading": "2 Kings 15-16; John 3:1-18"
+  },
+  "05-13": {
+    "verse": "Acts 24:16",
+    "reading": "2 Kings 17-18; John 3:19-38"
+  },
+  "05-14": {
+    "verse": "2 Corinthians 4:11",
+    "reading": "2 Kings 19-21; John 4:1-30"
+  },
+  "05-15": {
+    "verse": "Ephesians 1:18",
+    "reading": "2 Kings 22-23; John 4:31-54"
+  },
+  "05-16": {
+    "verse": "2 Peter 1:4",
+    "reading": "2 Kings 24-25; John 5:1-24"
+  },
+  "05-17": {
+    "verse": "Luke 24:51",
+    "reading": "1 Chronicles 1-3; John 5:25-47"
+  },
+  "05-18": {
+    "verse": "Matthew 6:26,28",
+    "reading": "1 Chronicles 4-6; John 6:1-21"
+  },
+  "05-19": {
+    "verse": "Romans 8:35",
+    "reading": "1 Chronicles 7-9; John 6:22-44"
+  },
+  "05-20": {
+    "verse": "Luke 21:19",
+    "reading": "1 Chronicles 10-12; John 6:45-71"
+  },
+  "05-21": {
+    "verse": "Matthew 6:33",
+    "reading": "1 Chronicles 13-15; John 7:1-27"
+  },
+  "05-22": {
+    "verse": "John 17:21",
+    "reading": "1 Chronicles 16-18; John 7:28-53"
+  },
+  "05-23": {
+    "verse": "Matthew 6:25",
+    "reading": "1 Chronicles 19-21; John 8:1-27"
+  },
+  "05-24": {
+    "verse": "Revelation 1:17",
+    "reading": "1 Chronicles 22-24; John 8:28-59"
+  },
+  "05-25": {
+    "verse": "Genesis 13:9",
+    "reading": "1 Chronicles 25-27; John 9:1-23"
+  },
+  "05-26": {
+    "verse": "1 Thessalonians 5:17",
+    "reading": "1 Chronicles 28-29; John 9:24-41"
+  },
+  "05-27": {
+    "verse": "Luke 24:49",
+    "reading": "2 Chronicles 1-3; John 10:1-23"
+  },
+  "05-28": {
+    "verse": "John 16:23",
+    "reading": "2 Chronicles 4-6; John 10:24-42"
+  },
+  "05-29": {
+    "verse": "John 16:26,27",
+    "reading": "2 Chronicles 7-9; John 11:1-29"
+  },
+  "05-30": {
+    "verse": "Luke 9:61",
+    "reading": "2 Chronicles 10-12; John 11:30-57"
+  },
+  "05-31": {
+    "verse": "John 2:24-25",
+    "reading": "2 Chronicles 13-14; John 12:1-26"
+  },
+  "06-01": {
+    "verse": "Ezekiel 37:3",
+    "reading": "2 Chronicles 15-16; John 12:27-50"
+  },
+  "06-02": {
+    "verse": "Psalm 25:12",
+    "reading": "2 Chronicles 17-18; John 13:1-20"
+  },
+  "06-03": {
+    "verse": "Psalm 25:14",
+    "reading": "2 Chronicles 19-20; John 13:21-38"
+  },
+  "06-04": {
+    "verse": "Hebrews 13:5",
+    "reading": "2 Chronicles 21-22; John 14"
+  },
+  "06-05": {
+    "verse": "Hebrews 13:5-6",
+    "reading": "2 Chronicles 23-24; John 15"
+  },
+  "06-06": {
+    "verse": "Philippians 2:12-13",
+    "reading": "2 Chronicles 25-27; John 16"
+  },
+  "06-07": {
+    "verse": "John 14:13",
+    "reading": "2 Chronicles 28-29; John 17"
+  },
+  "06-08": {
+    "verse": "John 13:17",
+    "reading": "2 Chronicles 30-31; John 18:1-18"
+  },
+  "06-09": {
+    "verse": "Luke 11:10",
+    "reading": "2 Chronicles 32-33; John 18:19-40"
+  },
+  "06-10": {
+    "verse": "Luke 11:9",
+    "reading": "2 Chronicles 34-36; John 19:1-22"
+  },
+  "06-11": {
+    "verse": "Matthew 11:28",
+    "reading": "Ezra 1-2; John 19:23-42"
+  },
+  "06-12": {
+    "verse": "John 1:38-39",
+    "reading": "Ezra 3-5; John 20"
+  },
+  "06-13": {
+    "verse": "Mark 1:17",
+    "reading": "Ezra 6-8; John 21"
+  },
+  "06-14": {
+    "verse": "John 15:4",
+    "reading": "Ezra 9-10; Acts 1"
+  },
+  "06-15": {
+    "verse": "2 Peter 1:5",
+    "reading": "Nehemiah 1-3; Acts 2:1-21"
+  },
+  "06-16": {
+    "verse": "John 15:13,15",
+    "reading": "Nehemiah 4-6; Acts 2:22-47"
+  },
+  "06-17": {
+    "verse": "Matthew 7:1",
+    "reading": "Nehemiah 7-9; Acts 3"
+  },
+  "06-18": {
+    "verse": "Matthew 14:29-30",
+    "reading": "Nehemiah 10-11; Acts 4:1-22"
+  },
+  "06-19": {
+    "verse": "John 21:16",
+    "reading": "Nehemiah 12-13; Acts 4:23-37"
+  },
+  "06-20": {
+    "verse": "Job 42:10",
+    "reading": "Esther 1-2; Acts 5:1-21"
+  },
+  "06-21": {
+    "verse": "1 Peter 2:9",
+    "reading": "Esther 3-5; Acts 5:22-42"
+  },
+  "06-22": {
+    "verse": "Matthew 7:2",
+    "reading": "Esther 6-8; Acts 6"
+  },
+  "06-23": {
+    "verse": "Isaiah 53:3",
+    "reading": "Esther 9-10; Acts 7:1-21"
+  },
+  "06-24": {
+    "verse": "Luke 22:53",
+    "reading": "Job 1-2; Acts 7:22-43"
+  },
+  "06-25": {
+    "verse": "John 12:27-29",
+    "reading": "Job 3-4; Acts 7:44-60"
+  },
+  "06-26": {
+    "verse": "2 Corinthians 6:1",
+    "reading": "Job 5-7; Acts 8:1-25"
+  },
+  "06-27": {
+    "verse": "Jeremiah 1:8",
+    "reading": "Job 8-10; Acts 8:26-40"
+  },
+  "06-28": {
+    "verse": "Philippians 3:12",
+    "reading": "Job 11-13; Acts 9:1-21"
+  },
+  "06-29": {
+    "verse": "Matthew 5:30",
+    "reading": "Job 14-16; Acts 9:22-43"
+  },
+  "06-30": {
+    "verse": "Matthew 5:25",
+    "reading": "Job 17-19; Acts 10:1-23"
+  },
+  "07-01": {
+    "verse": "Matthew 5:26",
+    "reading": "Job 20-21; Acts 10:24-48"
+  },
+  "07-02": {
+    "verse": "Luke 14:26,27,33",
+    "reading": "Job 22-24; Acts 11"
+  },
+  "07-03": {
+    "verse": "Isaiah 6:5",
+    "reading": "Job 25-27; Acts 12"
+  },
+  "07-04": {
+    "verse": "Psalm 37:8",
+    "reading": "Job 28-29; Acts 13:1-25"
+  },
+  "07-05": {
+    "verse": "Psalm 37:5",
+    "reading": "Job 30-31; Acts 13:26-52"
+  },
+  "07-06": {
+    "verse": "Isaiah 35:7",
+    "reading": "Job 32-33; Acts 14"
+  },
+  "07-07": {
+    "verse": "Matthew 7:13-14",
+    "reading": "Job 34-35; Acts 15:1-21"
+  },
+  "07-08": {
+    "verse": "Joshua 24:15",
+    "reading": "Job 36-37; Acts 15:22-41"
+  },
+  "07-09": {
+    "verse": "Joshua 24:19",
+    "reading": "Job 38-40; Acts 16:1-21"
+  },
+  "07-10": {
+    "verse": "Hebrews 10:24-25",
+    "reading": "Job 41-42; Acts 16:22-40"
+  },
+  "07-11": {
+    "verse": "Philippians 3:10",
+    "reading": "Psalms 1-3; Acts 17:1-15"
+  },
+  "07-12": {
+    "verse": "Ephesians 4:13",
+    "reading": "Psalms 4-6; Acts 17:16-34"
+  },
+  "07-13": {
+    "verse": "Isaiah 6:1",
+    "reading": "Psalms 7-9; Acts 18"
+  },
+  "07-14": {
+    "verse": "Matthew 5:39",
+    "reading": "Psalms 10-12; Acts 19:1-20"
+  },
+  "07-15": {
+    "verse": "Romans 1:14",
+    "reading": "Psalms 13-15; Acts 19:21-41"
+  },
+  "07-16": {
+    "verse": "Matthew 7:11",
+    "reading": "Psalms 16-17; Acts 20:1-16"
+  },
+  "07-17": {
+    "verse": "1 Corinthians 2:1-5",
+    "reading": "Psalms 18-19; Acts 20:17-38"
+  },
+  "07-18": {
+    "verse": "Acts 9:5",
+    "reading": "Psalms 20-22; Acts 21:1-17"
+  },
+  "07-19": {
+    "verse": "John 13:13",
+    "reading": "Psalms 23-25; Acts 21:18-40"
+  },
+  "07-20": {
+    "verse": "Isaiah 40:31",
+    "reading": "Psalms 26-28; Acts 22"
+  },
+  "07-21": {
+    "verse": "Matthew 5:3",
+    "reading": "Psalms 29-30; Acts 23:1-15"
+  },
+  "07-22": {
+    "verse": "1 Thessalonians 4:3",
+    "reading": "Psalms 31-32; Acts 23:16-35"
+  },
+  "07-23": {
+    "verse": "1 Corinthians 1:30",
+    "reading": "Psalms 33-34; Acts 24"
+  },
+  "07-24": {
+    "verse": "Matthew 5:20",
+    "reading": "Psalms 35-36; Acts 25"
+  },
+  "07-25": {
+    "verse": "Matthew 5:3-10",
+    "reading": "Psalms 37-39; Acts 26"
+  },
+  "07-26": {
+    "verse": "Matthew 15:18-20",
+    "reading": "Psalms 40-42; Acts 27:1-26"
+  },
+  "07-27": {
+    "verse": "John 7:17",
+    "reading": "Psalms 43-45; Acts 27:27-44"
+  },
+  "07-28": {
+    "verse": "Mark 6:45-52",
+    "reading": "Psalms 46-48; Acts 28"
+  },
+  "07-29": {
+    "verse": "Revelation 1:7",
+    "reading": "Psalms 49-50; Romans 1"
+  },
+  "07-30": {
+    "verse": "John 2:24-25",
+    "reading": "Psalms 51-53; Romans 2"
+  },
+  "07-31": {
+    "verse": "James 1:4",
+    "reading": "Psalms 54-56; Romans 3"
+  },
+  "08-01": {
+    "verse": "Matthew 11:1",
+    "reading": "Psalms 57-59; Romans 4"
+  },
+  "08-02": {
+    "verse": "John 16:33",
+    "reading": "Psalms 60-62; Romans 5"
+  },
+  "08-03": {
+    "verse": "Luke 18:31",
+    "reading": "Psalms 63-65; Romans 6"
+  },
+  "08-04": {
+    "verse": "Luke 18:31",
+    "reading": "Psalms 66-67; Romans 7"
+  },
+  "08-05": {
+    "verse": "Luke 18:31,34",
+    "reading": "Psalms 68-69; Romans 8:1-21"
+  },
+  "08-06": {
+    "verse": "John 16:26",
+    "reading": "Psalms 70-71; Romans 8:22-39"
+  },
+  "08-07": {
+    "verse": "Luke 2:49",
+    "reading": "Psalms 72-73; Romans 9:1-15"
+  },
+  "08-08": {
+    "verse": "Luke 1:35",
+    "reading": "Psalms 74-76; Romans 9:16-33"
+  },
+  "08-09": {
+    "verse": "John 11:41",
+    "reading": "Psalms 77-78; Romans 10"
+  },
+  "08-10": {
+    "verse": "1 Peter 4:19",
+    "reading": "Psalms 79-80; Romans 11:1-18"
+  },
+  "08-11": {
+    "verse": "2 Kings 2:12",
+    "reading": "Psalms 81-83; Romans 11:19-36"
+  },
+  "08-12": {
+    "verse": "Matthew 8:26",
+    "reading": "Psalms 84-86; Romans 12"
+  },
+  "08-13": {
+    "verse": "1 Thessalonians 5:19",
+    "reading": "Psalms 87-88; Romans 13"
+  },
+  "08-14": {
+    "verse": "Hebrews 12:5",
+    "reading": "Psalms 89-90; Romans 14"
+  },
+  "08-15": {
+    "verse": "John 3:7",
+    "reading": "Psalms 91-93; Romans 15:1-13"
+  },
+  "08-16": {
+    "verse": "John 10:3",
+    "reading": "Psalms 94-96; Romans 15:14-33"
+  },
+  "08-17": {
+    "verse": "Luke 18:22",
+    "reading": "Psalms 97-99; Romans 16"
+  },
+  "08-18": {
+    "verse": "Luke 18:23",
+    "reading": "Psalms 100-102; 1 Corinthians 1"
+  },
+  "08-19": {
+    "verse": "Matthew 11:28",
+    "reading": "Psalms 103-104; 1 Corinthians 2"
+  },
+  "08-20": {
+    "verse": "Matthew 11:28",
+    "reading": "Psalms 105-106; 1 Corinthians 3"
+  },
+  "08-21": {
+    "verse": "Matthew 5:3",
+    "reading": "Psalms 107-109; 1 Corinthians 4"
+  },
+  "08-22": {
+    "verse": "Matthew 3:11",
+    "reading": "Psalms 110-112; 1 Corinthians 5"
+  },
+  "08-23": {
+    "verse": "Matthew 6:6",
+    "reading": "Psalms 113-115; 1 Corinthians 6"
+  },
+  "08-24": {
+    "verse": "Matthew 7:9",
+    "reading": "Psalms 116-118; 1 Corinthians 7:1-19"
+  },
+  "08-25": {
+    "verse": "John 15:15",
+    "reading": "Psalms 119:1-88; 1 Corinthians 7:20-40"
+  },
+  "08-26": {
+    "verse": "John 14:27",
+    "reading": "Psalms 119:89-176; 1 Corinthians 8"
+  },
+  "08-27": {
+    "verse": "John 12:35",
+    "reading": "Psalms 120-122; 1 Corinthians 9"
+  },
+  "08-28": {
+    "verse": "Luke 11:1",
+    "reading": "Psalms 123-125; 1 Corinthians 10:1-18"
+  },
+  "08-29": {
+    "verse": "John 11:40",
+    "reading": "Psalms 126-128; 1 Corinthians 10:19-33"
+  },
+  "08-30": {
+    "verse": "Luke 10:19,20",
+    "reading": "Psalms 129-131; 1 Corinthians 11:1-16"
+  },
+  "08-31": {
+    "verse": "John 15:11",
+    "reading": "Psalms 132-134; 1 Corinthians 11:17-34"
+  },
+  "09-01": {
+    "verse": "1 Peter 1:16",
+    "reading": "Psalms 135-136; 1 Corinthians 12"
+  },
+  "09-02": {
+    "verse": "John 7:38",
+    "reading": "Psalms 137-139; 1 Corinthians 13"
+  },
+  "09-03": {
+    "verse": "2 Samuel 23:16",
+    "reading": "Psalms 140-142; 1 Corinthians 14:1-20"
+  },
+  "09-04": {
+    "verse": "John 17:6",
+    "reading": "Psalms 143-145; 1 Corinthians 14:21-40"
+  },
+  "09-05": {
+    "verse": "Matthew 26:40",
+    "reading": "Psalms 146-147; 1 Corinthians 15:1-28"
+  },
+  "09-06": {
+    "verse": "John 7:38",
+    "reading": "Psalms 148-150; 1 Corinthians 15:29-58"
+  },
+  "09-07": {
+    "verse": "John 4:14",
+    "reading": "Proverbs 1-2; 1 Corinthians 16"
+  },
+  "09-08": {
+    "verse": "2 Corinthians 10:5",
+    "reading": "Proverbs 3-5; 2 Corinthians 1"
+  },
+  "09-09": {
+    "verse": "2 Corinthians 10:5",
+    "reading": "Proverbs 6-7; 2 Corinthians 2"
+  },
+  "09-10": {
+    "verse": "John 1:48",
+    "reading": "Proverbs 8-9; 2 Corinthians 3"
+  },
+  "09-11": {
+    "verse": "John 13:14",
+    "reading": "Proverbs 10-12; 2 Corinthians 4"
+  },
+  "09-12": {
+    "verse": "Matthew 20:22",
+    "reading": "Proverbs 13-15; 2 Corinthians 5"
+  },
+  "09-13": {
+    "verse": "John 17:4",
+    "reading": "Proverbs 16-18; 2 Corinthians 6"
+  },
+  "09-14": {
+    "verse": "2 Corinthians 11:3",
+    "reading": "Proverbs 19-21; 2 Corinthians 7"
+  },
+  "09-15": {
+    "verse": "2 Corinthians 4:2",
+    "reading": "Proverbs 22-24; 2 Corinthians 8"
+  },
+  "09-16": {
+    "verse": "Matthew 6:6",
+    "reading": "Proverbs 25-26; 2 Corinthians 9"
+  },
+  "09-17": {
+    "verse": "1 Corinthians 10:13",
+    "reading": "Proverbs 27-29; 2 Corinthians 10"
+  },
+  "09-18": {
+    "verse": "Hebrews 4:15",
+    "reading": "Proverbs 30-31; 2 Corinthians 11:1-15"
+  },
+  "09-19": {
+    "verse": "Luke 22:28",
+    "reading": "Ecclesiastes 1-3; 2 Corinthians 11:16-33"
+  },
+  "09-20": {
+    "verse": "Matthew 5:48",
+    "reading": "Ecclesiastes 4-6; 2 Corinthians 12"
+  },
+  "09-21": {
+    "verse": "Isaiah 49:5",
+    "reading": "Ecclesiastes 7-9; 2 Corinthians 13"
+  },
+  "09-22": {
+    "verse": "John 13:13",
+    "reading": "Ecclesiastes 10-12; Galatians 1"
+  },
+  "09-23": {
+    "verse": "Luke 18:31",
+    "reading": "Song of Solomon 1-3; Galatians 2"
+  },
+  "09-24": {
+    "verse": "Matthew 5:23,24",
+    "reading": "Song of Solomon 4-5; Galatians 3"
+  },
+  "09-25": {
+    "verse": "Matthew 5:41",
+    "reading": "Song of Solomon 6-8; Galatians 4"
+  },
+  "09-26": {
+    "verse": "Matthew 5:23",
+    "reading": "Isaiah 1-2; Galatians 5"
+  },
+  "09-27": {
+    "verse": "Luke 9:57",
+    "reading": "Isaiah 3-4; Galatians 6"
+  },
+  "09-28": {
+    "verse": "Mark 10:21",
+    "reading": "Isaiah 5-6; Ephesians 1"
+  },
+  "09-29": {
+    "verse": "1 Corinthians 9:16",
+    "reading": "Isaiah 7-8; Ephesians 2"
+  },
+  "09-30": {
+    "verse": "Colossians 1:24",
+    "reading": "Isaiah 9-10; Ephesians 3"
+  },
+  "10-01": {
+    "verse": "Mark 9:2",
+    "reading": "Isaiah 11-13; Ephesians 4"
+  },
+  "10-02": {
+    "verse": "Mark 9:22",
+    "reading": "Isaiah 14-16; Ephesians 5:1-16"
+  },
+  "10-03": {
+    "verse": "Mark 9:29",
+    "reading": "Isaiah 17-19; Ephesians 5:17-33"
+  },
+  "10-04": {
+    "verse": "1 Corinthians 1:2",
+    "reading": "Isaiah 20-22; Ephesians 6"
+  },
+  "10-05": {
+    "verse": "Romans 5:12",
+    "reading": "Isaiah 23-25; Philippians 1"
+  },
+  "10-06": {
+    "verse": "Galatians 1:15,16",
+    "reading": "Isaiah 26-27; Philippians 2"
+  },
+  "10-07": {
+    "verse": "2 Corinthians 5:21",
+    "reading": "Isaiah 28-29; Philippians 3"
+  },
+  "10-08": {
+    "verse": "Matthew 11:28",
+    "reading": "Isaiah 30-31; Phil 4"
+  },
+  "10-09": {
+    "verse": "Romans 6:13-22",
+    "reading": "Isaiah 32-33; Colossians 1"
+  },
+  "10-10": {
+    "verse": "Matthew 11:25",
+    "reading": "Isaiah 34-36; Colossians 2"
+  },
+  "10-11": {
+    "verse": "John 11:6",
+    "reading": "Isaiah 37-38; Colossians 3"
+  },
+  "10-12": {
+    "verse": "Genesis 5:24",
+    "reading": "Isaiah 39-40; Colossians 4"
+  },
+  "10-13": {
+    "verse": "Exodus 2:11",
+    "reading": "Isaiah 41-42; 1 Thessalonians 1"
+  },
+  "10-14": {
+    "verse": "Matthew 28:18-20",
+    "reading": "Isaiah 43-44; 1 Thessalonians 2"
+  },
+  "10-15": {
+    "verse": "1 John 2:2",
+    "reading": "Isaiah 45-46; 1 Thessalonians 3"
+  },
+  "10-16": {
+    "verse": "Matthew 9:38",
+    "reading": "Isaiah 47-49; 1 Thessalonians 4"
+  },
+  "10-17": {
+    "verse": "John 14:12",
+    "reading": "Isaiah 50-52; 1 Thessalonians 5"
+  },
+  "10-18": {
+    "verse": "3 John 7",
+    "reading": "Isaiah 53-55; 2 Thessalonians 1"
+  },
+  "10-19": {
+    "verse": "John 18:36",
+    "reading": "Isaiah 56-58; 2 Thessalonians 2"
+  },
+  "10-20": {
+    "verse": "1 Thessalonians 4:3",
+    "reading": "Isaiah 59-61; 2 Thessalonians 3"
+  },
+  "10-21": {
+    "verse": "Jude 20",
+    "reading": "Isaiah 62-64; 1 Timothy 1"
+  },
+  "10-22": {
+    "verse": "Romans 8:16",
+    "reading": "Isaiah 65-66; 1 Timothy 2"
+  },
+  "10-23": {
+    "verse": "2 Corinthians 5:17",
+    "reading": "Jeremiah 1-2; 1 Timothy 3"
+  },
+  "10-24": {
+    "verse": "2 Corinthians 2:14",
+    "reading": "Jeremiah 3-5; 1 Timothy 4"
+  },
+  "10-25": {
+    "verse": "1 Corinthians 9:22",
+    "reading": "Jeremiah 6-8; 1 Timothy 5"
+  },
+  "10-26": {
+    "verse": "John 20:21",
+    "reading": "Jeremiah 9-11; 1 Timothy 6"
+  },
+  "10-27": {
+    "verse": "Matthew 28:19",
+    "reading": "Jeremiah 12-14; 2 Timothy 1"
+  },
+  "10-28": {
+    "verse": "Romans 5:10",
+    "reading": "Jeremiah 15-17; 2 Timothy 2"
+  },
+  "10-29": {
+    "verse": "2 Corinthians 5:21",
+    "reading": "Jeremiah 18-19; 2 Timothy 3"
+  },
+  "10-30": {
+    "verse": "Hebrews 11:6",
+    "reading": "Jeremiah 20-21; 2 Timothy 4"
+  },
+  "10-31": {
+    "verse": "Matthew 17:20",
+    "reading": "Jeremiah 22-23; Titus 1"
+  },
+  "11-01": {
+    "verse": "1 Corinthians 6:19",
+    "reading": "Jeremiah 24-26; Titus 2"
+  },
+  "11-02": {
+    "verse": "John 14:15",
+    "reading": "Jeremiah 27-29; Titus 3"
+  },
+  "11-03": {
+    "verse": "Galatians 2:20",
+    "reading": "Jeremiah 30-31; Philemon"
+  },
+  "11-04": {
+    "verse": "james 4:8",
+    "reading": "Jeremiah 32-33; Hebrews 1"
+  },
+  "11-05": {
+    "verse": "1 Peter 4:13",
+    "reading": "Jeremiah 34-36; Hebrews 2"
+  },
+  "11-06": {
+    "verse": "John 11:26",
+    "reading": "Jeremiah 37-39; Hebrews 3"
+  },
+  "11-07": {
+    "verse": "Romans 8:28",
+    "reading": "Jeremiah 40-42; Hebrews 4"
+  },
+  "11-08": {
+    "verse": "Romans 8:26",
+    "reading": "Jeremiah 43-45; Hebrews 5"
+  },
+  "11-09": {
+    "verse": "Colossians 1:24",
+    "reading": "Jeremiah 46-47; Hebrews 6"
+  },
+  "11-10": {
+    "verse": "1 Thessalonians 3:2",
+    "reading": "Jeremiah 48-49; Hebrews 7"
+  },
+  "11-11": {
+    "verse": "Genesis 22:2",
+    "reading": "Jeremiah 50; Hebrews 8"
+  },
+  "11-12": {
+    "verse": "2 Corinthians 5:17",
+    "reading": "Jeremiah 51-52; Hebrews 9"
+  },
+  "11-13": {
+    "verse": "Galatians 2:20",
+    "reading": "Lamentations 1-2; Hebrews 10:1-18"
+  },
+  "11-14": {
+    "verse": "Genesis 24:27",
+    "reading": "Lamentations 3-5; Hebrews 10:19-39"
+  },
+  "11-15": {
+    "verse": "John 21:21,22",
+    "reading": "Ezekiel 1-2; Hebrews 11:1-19"
+  },
+  "11-16": {
+    "verse": "1 Corinthians 10:31",
+    "reading": "Ezekiel 3-4; Hebrews 11:20-40"
+  },
+  "11-17": {
+    "verse": "Genesis 22:15-19",
+    "reading": "Ezekiel 5-7; Hebrews 12"
+  },
+  "11-18": {
+    "verse": "John 8:36",
+    "reading": "Ezekiel 8-10; Hebrews 13"
+  },
+  "11-19": {
+    "verse": "John 16:8",
+    "reading": "Ezekiel 11-13; James 1"
+  },
+  "11-20": {
+    "verse": "Ephesians 1:7",
+    "reading": "Ezekiel 14-15; James 2"
+  },
+  "11-21": {
+    "verse": "John 17:4",
+    "reading": "Ezekiel 16-17; James 3"
+  },
+  "11-22": {
+    "verse": "1 Corinthians 10:31",
+    "reading": "Ezekiel 18-19; James 4"
+  },
+  "11-23": {
+    "verse": "Psalm 123:3",
+    "reading": "Ezekiel 20-21; James 5"
+  },
+  "11-24": {
+    "verse": "Psalm 123:2",
+    "reading": "Ezekiel 22-23; 1 Peter 1"
+  },
+  "11-25": {
+    "verse": "Galatians 6:14",
+    "reading": "Ezekiel 24-26; 1 Peter 2"
+  },
+  "11-26": {
+    "verse": "Galatians 6:14",
+    "reading": "Ezekiel 27-29; 1 Peter 3"
+  },
+  "11-27": {
+    "verse": "Galatians 6:14",
+    "reading": "Ezekiel 30-32; 1 Peter 4"
+  },
+  "11-28": {
+    "verse": "Romans 3:24",
+    "reading": "Ezekiel 33-34; 1 Peter 5"
+  },
+  "11-29": {
+    "verse": "John 16:14",
+    "reading": "Ezekiel 35-36; 2 Peter 1"
+  },
+  "11-30": {
+    "verse": "1 Corinthians 15:10",
+    "reading": "Ezekiel 37-39; 2 Peter 2"
+  },
+  "12-01": {
+    "verse": "James 2:10",
+    "reading": "Ezekiel 40-41; 2 Peter 3"
+  },
+  "12-02": {
+    "verse": "Philippians 3:12",
+    "reading": "Ezekiel 42-44; 1 John 1"
+  },
+  "12-03": {
+    "verse": "1 Corinthians 2:4",
+    "reading": "Ezekiel 45-46; 1 John 2"
+  },
+  "12-04": {
+    "verse": "Revelation 2:7",
+    "reading": "Ezekiel 47-48; 1 John 3"
+  },
+  "12-05": {
+    "verse": "Genesis 41:40",
+    "reading": "Daniel 1-2; 1 John 4"
+  },
+  "12-06": {
+    "verse": "Genesis 9:13",
+    "reading": "Daniel 3-4; 1 John 5"
+  },
+  "12-07": {
+    "verse": "2 Corinthians 7:10",
+    "reading": "Daniel 5-7; 2 John"
+  },
+  "12-08": {
+    "verse": "Hebrews 10:14",
+    "reading": "Daniel 8-10; 3 John"
+  },
+  "12-09": {
+    "verse": "Galatians 5:24",
+    "reading": "Daniel 11-12; Jude"
+  },
+  "12-10": {
+    "verse": "Galatians 4:22",
+    "reading": "Hosea 1-4; Revelation 1"
+  },
+  "12-11": {
+    "verse": "Matthew 16:24",
+    "reading": "Hosea 5-8; Revelation 2"
+  },
+  "12-12": {
+    "verse": "John 17:22",
+    "reading": "Hosea 9-11; Revelation 3"
+  },
+  "12-13": {
+    "verse": "Luke 18:1",
+    "reading": "Hosea 12-14; Revelation 4"
+  },
+  "12-14": {
+    "verse": "John 14:27",
+    "reading": "Joel 1-3; Revelation 5"
+  },
+  "12-15": {
+    "verse": "2 Timothy 2:15",
+    "reading": "Amos 1-3; Revelation 6"
+  },
+  "12-16": {
+    "verse": "Ephesians 6:13,18",
+    "reading": "Amos 4-6; Revelation 7"
+  },
+  "12-17": {
+    "verse": "1 Corinthians 2:14",
+    "reading": "Amos 7-9; Revelation 8"
+  },
+  "12-18": {
+    "verse": "Romans 8:28",
+    "reading": "Obadiah; Revelation 9"
+  },
+  "12-19": {
+    "verse": "Matthew 10:34",
+    "reading": "Jonah 1-4; Revelation 10"
+  },
+  "12-20": {
+    "verse": "John 12:32",
+    "reading": "Micah 1-3; Revelation 11"
+  },
+  "12-21": {
+    "verse": "1 Corinthians 2:12",
+    "reading": "Micah 4-5; Revelation 12"
+  },
+  "12-22": {
+    "verse": "John 6:44",
+    "reading": "Micah 6-7; Revelation 13"
+  },
+  "12-23": {
+    "verse": "Galatians 6:14",
+    "reading": "Nahum 1-3; Revelation 14"
+  },
+  "12-24": {
+    "verse": "Colossians 3:3",
+    "reading": "Habakkuk 1-3; Revelation 15"
+  },
+  "12-25": {
+    "verse": "Matthew 1:23",
+    "reading": "Zephaniah 1-3; Revelation 16"
+  },
+  "12-26": {
+    "verse": "1 John 1:7",
+    "reading": "Haggai 1-2; Revelation 17"
+  },
+  "12-27": {
+    "verse": "Jeremiah 4:1",
+    "reading": "Zechariah 1-4; Revelation 18"
+  },
+  "12-28": {
+    "verse": "Matthew 18:3",
+    "reading": "Zechariah 5-8; Revelation 19"
+  },
+  "12-29": {
+    "verse": "John 6:66",
+    "reading": "Zechariah 9-12; Revelation 20"
+  },
+  "12-30": {
+    "verse": "Psalm 87:7",
+    "reading": "Zechariah 13-14; Revelation 21"
+  },
+  "12-31": {
+    "verse": "Isaiah 52:12",
+    "reading": "Malachi 1-4; Revelation 22"
+  }
+}
