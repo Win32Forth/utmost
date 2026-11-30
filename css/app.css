@@ -274,10 +274,14 @@ a.verse.is-open {
 }
 
 .reading-plan {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
   width: 100%;
   margin: 0.4rem 0 1rem;
-  padding: 0.9rem 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--rule);
   border-radius: 14px;
   background: var(--sheet);
   box-shadow: var(--shadow);
@@ -285,14 +289,21 @@ a.verse.is-open {
   line-height: 1.4;
 }
 
-.reading-plan strong {
-  display: block;
+.reading-label {
+  margin: 0 0 0.2rem;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+.reading-link {
+  display: block;
+  min-height: 44px;
+  padding: 0.45rem 0.1rem;
+  font-size: 1.05rem;
 }
 
 .source { margin: 0.2rem 0 0; }

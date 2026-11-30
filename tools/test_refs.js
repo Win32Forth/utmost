@@ -1,4 +1,5 @@
-const { findRefs, gatewayUrl, cleanRef, referenceFromGatewayUrl } = require("../js/refs.js");
+const { findRefs, gatewayUrl, cleanRef, referenceFromGatewayUrl, splitReading } = require("../js/refs.js");
+const passages = require("../data/passages.json");
 
 const cases = [
   ["the blood of the Lamb (Revelation 12:11).", ["Revelation 12:11"]],
@@ -51,6 +52,30 @@ if (fromUrl !== "John 16:14") {
   failed += 1;
   console.error("FAIL from url", fromUrl);
 }
+
+const days = Object.keys(passages);
+if (days.length !== 366) {
+  failed += 1;
+  console.error("FAIL day count", days.length);
+}
+days.forEach((day) => {
+  const parts = splitReading(passages[day].reading);
+  if (parts.length !== 2 || !parts[0] || !parts[1]) {
+    failed += 1;
+    console.error("FAIL split", day, passages[day].reading, parts);
+  }
+});
+const nov29 = splitReading("Ezekiel 35-36; 2 Peter 1");
+if (nov29[0] !== "Ezekiel 35-36" || nov29[1] !== "2 Peter 1") {
+  failed += 1;
+  console.error("FAIL sample split", nov29);
+}
+["Philemon", "2 John", "3 John", "Jude", "Obadiah"].forEach((book) => {
+  if (splitReading("Genesis 1; " + book)[1] !== book) {
+    failed += 1;
+    console.error("FAIL whole book", book);
+  }
+});
 
 if (failed) {
   console.error(failed + " failed");

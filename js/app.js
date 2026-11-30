@@ -34,6 +34,8 @@
   var keyVerseEl = document.getElementById("key-verse");
   var bodyEl = document.getElementById("body");
   var planEl = document.getElementById("reading-plan");
+  var readingOtEl = document.getElementById("reading-ot");
+  var readingNtEl = document.getElementById("reading-nt");
   var sourceEl = document.getElementById("source");
   var sourceLink = document.getElementById("source-link");
   var dateLabel = document.getElementById("date-label");
@@ -319,9 +321,21 @@
   }
 
   function paintPassageLinks(activeRef) {
-    document.querySelectorAll("a.verse, #reading-plan").forEach(function (el) {
+    document.querySelectorAll("a.verse").forEach(function (el) {
       el.classList.toggle("is-open", Boolean(activeRef) && el.dataset.ref === activeRef);
     });
+  }
+
+  function showReadingLink(anchor, reference) {
+    if (!reference) {
+      anchor.hidden = true;
+      anchor.removeAttribute("href");
+      delete anchor.dataset.ref;
+      return;
+    }
+    markVerseLink(anchor, reference);
+    anchor.textContent = reference;
+    anchor.hidden = false;
   }
 
   function openPassage(reference, source) {
@@ -365,12 +379,15 @@
       keyVerseEl.hidden = true;
       keyVerseEl.removeAttribute("href");
     }
-    if (passage.reading) {
+    var parts = refs.splitReading(passage.reading);
+    if (parts.length) {
       planEl.hidden = false;
-      planEl.dataset.ref = refs.cleanRef(passage.reading);
-      planEl.innerHTML = "<strong>Today’s Scripture</strong>" + escapeHtml(passage.reading);
+      showReadingLink(readingOtEl, parts[0]);
+      showReadingLink(readingNtEl, parts[1]);
     } else {
       planEl.hidden = true;
+      showReadingLink(readingOtEl, "");
+      showReadingLink(readingNtEl, "");
     }
     if (entry.link) {
       sourceLink.href = entry.link;
@@ -616,13 +633,11 @@
     if (passageFrame.src && passageFrame.src !== "about:blank") passageWait.hidden = true;
   });
   reading.addEventListener("click", function (event) {
-    var plan = event.target.closest("#reading-plan");
     var link = event.target.closest("a.verse");
-    var target = plan || link;
-    if (!target) return;
-    if (link && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return;
+    if (!link) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    openPassage(target.dataset.ref || target.textContent, link || plan);
+    openPassage(link.dataset.ref || link.textContent, link);
   });
   document.getElementById("month-prev").addEventListener("click", function () {
     state.viewMonth = state.viewMonth === 1 ? 12 : state.viewMonth - 1;
@@ -664,7 +679,7 @@
   applySize(Number(storageGet("utmost.size", "2")));
   installNote();
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {});
   }
 
   fetch("data/passages.json").then(function (response) {

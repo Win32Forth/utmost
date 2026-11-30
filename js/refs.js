@@ -50,6 +50,13 @@
       .trim();
   }
 
+  function splitReading(reading) {
+    return String(reading || "")
+      .split(";")
+      .map(cleanRef)
+      .filter(Boolean);
+  }
+
   function gatewayUrl(reference, version) {
     var clean = cleanRef(reference);
     var chosen = Object.prototype.hasOwnProperty.call(VERSIONS, version) ? version : VERSION;
@@ -90,6 +97,7 @@
     VERSION: VERSION,
     VERSIONS: VERSIONS,
     cleanRef: cleanRef,
+    splitReading: splitReading,
     gatewayUrl: gatewayUrl,
     referenceFromGatewayUrl: referenceFromGatewayUrl,
     findRefs: findRefs

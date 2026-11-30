@@ -1,4 +1,4 @@
-var CACHE = "utmost-shell-v3";
+var CACHE = "utmost-shell-v4";
 var SHELL = [
   "./",
   "./index.html",
@@ -33,14 +33,16 @@ self.addEventListener("fetch", function (event) {
   var url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   if (event.request.method !== "GET") return;
-  event.respondWith(caches.match(event.request).then(function (cached) {
-    var fresh = fetch(event.request).then(function (response) {
-      if (response && response.ok) {
-        var copy = response.clone();
-        caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
-      }
-      return response;
-    }).catch(function () { return cached; });
-    return cached || fresh;
+  if (/\/sw\.js$/.test(url.pathname)) return;
+  var networkFirst = event.request.mode === "navigate";
+  event.respondWith(caches.open(CACHE).then(function (cache) {
+    return cache.match(event.request).then(function (cached) {
+      var fresh = fetch(event.request).then(function (response) {
+        if (response && response.ok) cache.put(event.request, response.clone());
+        return response;
+      }).catch(function () { return cached; });
+      if (networkFirst) return fresh.then(function (response) { return response || cached; });
+      return cached || fresh;
+    });
   }));
 });
