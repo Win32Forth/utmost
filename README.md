@@ -20,7 +20,7 @@ On iPhone or iPad: open the page in Safari, tap Share, then Add to Home Screen.
 
 On Mac: in Safari, choose File → Add to Dock. Chrome and Edge can install it from the address bar.
 
-Days you have already opened stay available if utmost.org cannot be reached.
+Days you have already opened stay available if utmost.org cannot be reached. While you are online, the app also saves the next 30 days of the edition you are reading.
 
 `data/passages.json` lists only the Bible references already published for each day (the key verse and the day’s Scripture reading). Refresh that list with:
 

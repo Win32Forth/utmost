@@ -138,17 +138,84 @@
     }
   }
 
+  var AHEAD_DAYS = 30;
+  var HISTORY_LIMIT = 60;
+  var aheadToken = 0;
+  var aheadEdition = "";
+
+  function aheadDates() {
+    var dates = [];
+    var cursor = todayParts();
+    var i;
+    for (i = 0; i < AHEAD_DAYS; i += 1) {
+      cursor = shiftDay(cursor.month, cursor.day, 1);
+      dates.push(cursor);
+    }
+    return dates;
+  }
+
+  function aheadSavedCount(edition) {
+    return aheadDates().filter(function (item) {
+      return readCache(edition, item.month, item.day);
+    }).length;
+  }
+
   function writeCache(edition, month, day, entry) {
     try {
       var all = JSON.parse(localStorage.getItem("utmost.cache") || "{}");
       all[cacheKey(edition, month, day)] = entry;
-      var keys = Object.keys(all);
-      if (keys.length > 60) {
-        keys.sort(function (a, b) { return (all[a].at || 0) - (all[b].at || 0); });
-        keys.slice(0, keys.length - 60).forEach(function (key) { delete all[key]; });
-      }
+      var protectedKeys = {};
+      aheadDates().forEach(function (item) {
+        Object.keys(EDITIONS).forEach(function (name) {
+          protectedKeys[cacheKey(name, item.month, item.day)] = true;
+        });
+      });
+      var extras = Object.keys(all).filter(function (key) { return !protectedKeys[key]; });
+      extras.sort(function (a, b) { return (all[a].at || 0) - (all[b].at || 0); });
+      extras.slice(0, Math.max(0, extras.length - HISTORY_LIMIT)).forEach(function (key) {
+        delete all[key];
+      });
       localStorage.setItem("utmost.cache", JSON.stringify(all));
     } catch (error) { /* ignore quota */ }
+  }
+
+  function prefetchAhead(edition) {
+    var token = ++aheadToken;
+    var pending = aheadDates().filter(function (item) {
+      return !readCache(edition, item.month, item.day);
+    });
+    if (!pending.length) return;
+    var nextIndex = 0;
+    var finished = 0;
+    var saved = 0;
+    function report() {
+      if (token !== aheadToken || statusEl.classList.contains("is-error")) return;
+      var total = aheadSavedCount(edition);
+      if (total === AHEAD_DAYS) setStatus("The next 30 days are saved on this device.");
+      else if (saved > 0) setStatus(total + " of the next 30 days are saved on this device.");
+    }
+    function pump() {
+      if (token !== aheadToken || nextIndex >= pending.length) return;
+      var item = pending[nextIndex];
+      nextIndex += 1;
+      loadReading(edition, item.month, item.day).then(function (entry) {
+        if (token !== aheadToken) return;
+        entry.at = Date.now();
+        writeCache(edition, item.month, item.day, entry);
+        saved += 1;
+        finished += 1;
+        if (finished === pending.length) report();
+        else pump();
+      }).catch(function () {
+        if (token !== aheadToken) return;
+        finished += 1;
+        if (finished === pending.length) report();
+        else pump();
+      });
+    }
+    var workers = Math.min(3, pending.length);
+    var w;
+    for (w = 0; w < workers; w += 1) pump();
   }
 
   function fetchJson(url) {
@@ -330,6 +397,10 @@
       button.setAttribute("aria-selected", on ? "true" : "false");
     });
     if (historyMode) writeHash(historyMode);
+    if (aheadEdition !== edition) {
+      aheadEdition = edition;
+      prefetchAhead(edition);
+    }
     var id = ++state.requestId;
     var cached = readCache(edition, month, day);
     if (cached) render(cached, month, day, "Updating from utmost.org…");
