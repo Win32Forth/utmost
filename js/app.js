@@ -16,6 +16,7 @@
 
   var state = {
     edition: "modern-classic",
+    bible: refs.VERSION,
     month: 1,
     day: 1,
     viewMonth: 1,
@@ -258,7 +259,7 @@
     if (!ref) return;
     anchor.classList.add("verse");
     anchor.dataset.ref = ref;
-    anchor.href = refs.gatewayUrl(ref);
+    anchor.href = refs.gatewayUrl(ref, state.bible);
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";
   }
@@ -326,8 +327,9 @@
   function openPassage(reference, source) {
     var ref = refs.cleanRef(reference);
     if (!ref) return;
-    var url = refs.gatewayUrl(ref);
+    var url = refs.gatewayUrl(ref, state.bible);
     state.passageUrl = url;
+    document.getElementById("passage-kicker").textContent = state.bible;
     passageTitle.textContent = ref;
     passageExternal.href = url;
     passageWait.hidden = false;
@@ -512,6 +514,27 @@
     });
   }
 
+  function applyBible(version) {
+    var next = Object.prototype.hasOwnProperty.call(refs.VERSIONS, version) ? version : refs.VERSION;
+    state.bible = next;
+    storageSet("utmost.bible", next);
+    document.querySelectorAll(".versions button").forEach(function (button) {
+      var on = button.dataset.version === next;
+      button.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.getElementById("passage-kicker").textContent = next;
+    document.querySelectorAll("a.verse").forEach(function (anchor) {
+      if (anchor.dataset.ref) anchor.href = refs.gatewayUrl(anchor.dataset.ref, next);
+    });
+    if (passageEl.hidden || !passageTitle.textContent) return;
+    var url = refs.gatewayUrl(passageTitle.textContent, next);
+    if (url === state.passageUrl) return;
+    state.passageUrl = url;
+    passageExternal.href = url;
+    passageWait.hidden = false;
+    passageFrame.src = url;
+  }
+
   function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     storageSet("utmost.theme", theme);
@@ -564,6 +587,11 @@
     button.addEventListener("click", function () {
       showRoute(button.dataset.edition, state.month, state.day, "push");
       reading.scrollTop = 0;
+    });
+  });
+  document.querySelectorAll(".versions button").forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyBible(button.dataset.version);
     });
   });
   document.getElementById("smaller").addEventListener("click", function () {
@@ -631,6 +659,7 @@
     if (event.key === "ArrowRight") document.getElementById("next").click();
   });
 
+  applyBible(storageGet("utmost.bible", refs.VERSION));
   applyTheme(storageGet("utmost.theme", "auto"));
   applySize(Number(storageGet("utmost.size", "2")));
   installNote();

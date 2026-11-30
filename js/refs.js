@@ -1,9 +1,15 @@
-/* Scripture reference helpers. Verse links always open the NASB on Bible Gateway. */
+/* Scripture reference helpers. Verse links open Bible Gateway in a chosen version. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.UtmostRefs = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  var VERSIONS = {
+    NASB: "New American Standard Bible",
+    ESV: "English Standard Version",
+    KJV: "King James Version",
+    NKJV: "New King James Version"
+  };
   var VERSION = "NASB";
 
   var BOOKS = [
@@ -44,11 +50,12 @@
       .trim();
   }
 
-  function gatewayUrl(reference) {
+  function gatewayUrl(reference, version) {
     var clean = cleanRef(reference);
+    var chosen = Object.prototype.hasOwnProperty.call(VERSIONS, version) ? version : VERSION;
     var params = new URLSearchParams();
     params.set("search", clean);
-    params.set("version", VERSION);
+    params.set("version", chosen);
     return "https://www.biblegateway.com/passage/?" + params.toString();
   }
 
@@ -81,6 +88,7 @@
 
   return {
     VERSION: VERSION,
+    VERSIONS: VERSIONS,
     cleanRef: cleanRef,
     gatewayUrl: gatewayUrl,
     referenceFromGatewayUrl: referenceFromGatewayUrl,

@@ -31,6 +31,17 @@ if (parsed.searchParams.get("version") !== "NASB" || parsed.searchParams.get("se
   failed += 1;
   console.error("FAIL gateway", parsed.toString());
 }
+["ESV", "KJV", "NKJV"].forEach((version) => {
+  const url = new URL(gatewayUrl("Psalm 23:1", version));
+  if (url.searchParams.get("version") !== version || url.searchParams.get("search") !== "Psalm 23:1") {
+    failed += 1;
+    console.error("FAIL version", version, url.toString());
+  }
+});
+if (new URL(gatewayUrl("John 16:14", "NIV")).searchParams.get("version") !== "NASB") {
+  failed += 1;
+  console.error("FAIL unknown version");
+}
 if (cleanRef("Genesis 12:8 (RV)") !== "Genesis 12:8") {
   failed += 1;
   console.error("FAIL clean");

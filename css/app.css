@@ -90,7 +90,8 @@ button {
 }
 
 button:hover, .passage-actions a:hover { background: var(--accent-soft); }
-.editions button[aria-selected="true"]:hover { background: var(--accent); }
+.editions button[aria-selected="true"]:hover,
+.versions button[aria-selected="true"]:hover { background: var(--accent); }
 
 button:focus-visible, a:focus-visible, input:focus-visible {
   outline: 2px solid var(--accent);
@@ -125,26 +126,42 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   font-style: italic;
 }
 
-.editions {
+.choices {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.35rem;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
   grid-column: 1 / -1;
 }
 
-.editions button[aria-selected="true"] {
+.editions, .versions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.versions button {
+  padding-inline: 0.7rem;
+  letter-spacing: 0.03em;
+}
+
+.editions button[aria-selected="true"],
+.versions button[aria-selected="true"] {
   background: var(--accent);
   border-color: var(--accent);
   color: #fffaf6;
 }
 
 html[data-theme="dark"] .editions button[aria-selected="true"],
-html[data-theme="auto"] .editions button[aria-selected="true"] {
+html[data-theme="dark"] .versions button[aria-selected="true"],
+html[data-theme="auto"] .editions button[aria-selected="true"],
+html[data-theme="auto"] .versions button[aria-selected="true"] {
   color: #2a1614;
 }
 
 @media (prefers-color-scheme: light) {
-  html[data-theme="auto"] .editions button[aria-selected="true"] { color: #fffaf6; }
+  html[data-theme="auto"] .editions button[aria-selected="true"],
+  html[data-theme="auto"] .versions button[aria-selected="true"] { color: #fffaf6; }
 }
 
 .editions .long { display: none; }
@@ -475,7 +492,7 @@ a.verse.is-open {
 
 @media (min-width: 760px) {
   .bar { grid-template-columns: auto 1fr auto; }
-  .editions, .controls { grid-column: auto; }
+  .choices, .controls { grid-column: auto; }
   .editions .short { display: none; }
   .editions .long { display: inline; }
 }

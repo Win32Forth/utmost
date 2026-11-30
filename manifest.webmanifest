@@ -1,7 +1,7 @@
 {
   "name": "My Utmost for His Highest",
   "short_name": "My Utmost",
-  "description": "Daily readings from utmost.org, with Scripture opened in the NASB on Bible Gateway.",
+  "description": "Daily readings from utmost.org, with Scripture opened on Bible Gateway in NASB, ESV, KJV, or NKJV.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

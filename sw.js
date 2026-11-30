@@ -1,4 +1,4 @@
-var CACHE = "utmost-shell-v2";
+var CACHE = "utmost-shell-v3";
 var SHELL = [
   "./",
   "./index.html",

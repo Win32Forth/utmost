@@ -2,7 +2,7 @@
 
 A personal daily reader for [My Utmost for His Highest](https://utmost.org/). It runs in the browser on iPhone, iPad, Mac, and any other system that can install or bookmark a web app.
 
-The devotional text is loaded from utmost.org when you open a day. It is not stored in this project. Scripture references open the New American Standard Bible (NASB) on Bible Gateway, in a panel beside the reading, so a verse link does not leave the devotional.
+The devotional text is loaded from utmost.org when you open a day. It is not stored in this project. Scripture references open on Bible Gateway in the version you choose: NASB, ESV, KJV, or NKJV. NASB is the default, and the choice is remembered on this device. The passage stays in a panel beside the reading, so a verse link does not leave the devotional.
 
 ## Editions
 

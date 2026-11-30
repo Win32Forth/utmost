@@ -3,7 +3,7 @@
 
 The devotional essays stay on utmost.org and are loaded by the browser.
 This file records only the Bible references each day already publishes,
-so the reader can open them in the NASB on Bible Gateway.
+so the reader can open them on Bible Gateway.
 """
 
 from __future__ import annotations

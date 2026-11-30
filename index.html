@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Daily readings from My Utmost for His Highest. Scripture links open the NASB on Bible Gateway.">
+  <meta name="description" content="Daily readings from My Utmost for His Highest. Scripture links open Bible Gateway in NASB, ESV, KJV, or NKJV.">
   <meta name="theme-color" content="#7c2f2a">
   <meta name="color-scheme" content="light dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,12 +22,20 @@
       <p class="brand-kicker">My Utmost</p>
       <p class="brand-sub">for His Highest</p>
     </div>
-    <div class="editions" role="tablist" aria-label="Edition">
-      <button type="button" id="edition-modern-classic" role="tab" data-edition="modern-classic" aria-selected="false">
-        <span class="short">Modern</span><span class="long">Modern Classic</span>
-      </button>
-      <button type="button" id="edition-updated" role="tab" data-edition="updated" aria-selected="false">Updated</button>
-      <button type="button" id="edition-classic" role="tab" data-edition="classic" aria-selected="false">Classic</button>
+    <div class="choices">
+      <div class="editions" role="tablist" aria-label="Edition">
+        <button type="button" id="edition-modern-classic" role="tab" data-edition="modern-classic" aria-selected="false">
+          <span class="short">Modern</span><span class="long">Modern Classic</span>
+        </button>
+        <button type="button" id="edition-updated" role="tab" data-edition="updated" aria-selected="false">Updated</button>
+        <button type="button" id="edition-classic" role="tab" data-edition="classic" aria-selected="false">Classic</button>
+      </div>
+      <div class="versions" role="tablist" aria-label="Bible version">
+        <button type="button" id="bible-nasb" role="tab" data-version="NASB" aria-selected="true" aria-label="New American Standard Bible">NASB</button>
+        <button type="button" id="bible-esv" role="tab" data-version="ESV" aria-selected="false" aria-label="English Standard Version">ESV</button>
+        <button type="button" id="bible-kjv" role="tab" data-version="KJV" aria-selected="false" aria-label="King James Version">KJV</button>
+        <button type="button" id="bible-nkjv" role="tab" data-version="NKJV" aria-selected="false" aria-label="New King James Version">NKJV</button>
+      </div>
     </div>
     <div class="controls">
       <button type="button" id="prev" aria-label="Previous day">‹</button>
@@ -57,7 +65,7 @@
         </p>
       </article>
       <footer class="colophon">
-        <p>Readings are loaded from <a href="https://utmost.org/" target="_blank" rel="noopener noreferrer">utmost.org</a> and remain © My Utmost for His Highest. Verse links open the New American Standard Bible (NASB) on Bible Gateway, inside this page.</p>
+        <p>Readings are loaded from <a href="https://utmost.org/" target="_blank" rel="noopener noreferrer">utmost.org</a> and remain © My Utmost for His Highest. Verse links open the Bible version you select (NASB, ESV, KJV, or NKJV) on Bible Gateway, inside this page.</p>
         <p><a href="https://utmost.org/resources/" target="_blank" rel="noopener noreferrer">Books and resources</a></p>
         <p class="install" id="install" hidden></p>
       </footer>
@@ -66,7 +74,7 @@
     <aside id="passage" hidden>
       <div class="passage-bar">
         <div class="passage-titles">
-          <p class="passage-kicker">NASB</p>
+          <p class="passage-kicker" id="passage-kicker">NASB</p>
           <h2 id="passage-title">Scripture</h2>
         </div>
         <div class="passage-actions">
