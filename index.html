@@ -1,1 +1,125 @@
-$(cat /tmp/index.html)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Daily readings from My Utmost for His Highest. Scripture links open Bible Gateway in NASB, ESV, KJV, or NKJV.">
+  <meta name="theme-color" content="#7c2f2a">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="My Utmost">
+  <title>My Utmost</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <p class="brand-kicker">My Utmost</p>
+      <p class="brand-sub">for His Highest</p>
+    </div>
+    <div class="choices">
+      <div class="editions" role="tablist" aria-label="Edition">
+        <button type="button" id="edition-modern-classic" role="tab" data-edition="modern-classic" aria-selected="false">
+          <span class="short">Modern</span><span class="long">Modern Classic</span>
+        </button>
+        <button type="button" id="edition-updated" role="tab" data-edition="updated" aria-selected="false">Updated</button>
+        <button type="button" id="edition-classic" role="tab" data-edition="classic" aria-selected="false">Classic</button>
+      </div>
+      <div class="versions" role="tablist" aria-label="Bible version">
+        <button type="button" id="bible-nasb" role="tab" data-version="NASB" aria-selected="true" aria-label="New American Standard Bible">NASB</button>
+        <button type="button" id="bible-esv" role="tab" data-version="ESV" aria-selected="false" aria-label="English Standard Version">ESV</button>
+        <button type="button" id="bible-kjv" role="tab" data-version="KJV" aria-selected="false" aria-label="King James Version">KJV</button>
+        <button type="button" id="bible-nkjv" role="tab" data-version="NKJV" aria-selected="false" aria-label="New King James Version">NKJV</button>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="prev" aria-label="Previous day">‹</button>
+      <button type="button" id="date-button" aria-haspopup="dialog">
+        <span id="date-label">Today</span>
+      </button>
+      <button type="button" id="next" aria-label="Next day">›</button>
+      <button type="button" id="today">Today</button>
+      <button type="button" id="smaller" aria-label="Smaller text">A−</button>
+      <button type="button" id="larger" aria-label="Larger text">A+</button>
+      <button type="button" id="theme" aria-label="Color theme">Theme</button>
+      <button type="button" id="share" aria-label="Share this reading">Share</button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <main id="reading">
+      <article class="sheet" id="sheet">
+        <p class="status" id="status" role="status"></p>
+        <p class="weekday" id="weekday"></p>
+        <h1 id="title">Loading today’s reading</h1>
+        <p class="byline" id="byline"></p>
+        <a class="key-verse verse" id="key-verse" hidden></a>
+        <div class="body" id="body"></div>
+        <div class="reading-plan" id="reading-plan" hidden>
+          <p class="reading-label">Today’s Scripture</p>
+          <a class="verse reading-link" id="reading-ot" hidden></a>
+          <a class="verse reading-link" id="reading-nt" hidden></a>
+        </div>
+        <p class="source" id="source" hidden>
+          <a id="source-link" href="https://utmost.org/today/" target="_blank" rel="noopener noreferrer">Read this day on utmost.org</a>
+        </p>
+      </article>
+      <footer class="colophon">
+        <p>Readings are loaded from <a href="https://utmost.org/" target="_blank" rel="noopener noreferrer">utmost.org</a> and remain © My Utmost for His Highest. Verse links open the Bible version you select (NASB, ESV, KJV, or NKJV) on Bible Gateway, inside this page.</p>
+        <p><a href="https://utmost.org/resources/" target="_blank" rel="noopener noreferrer">Books and resources</a></p>
+        <p class="install" id="install" hidden></p>
+      </footer>
+    </main>
+
+    <aside id="passage" hidden>
+      <div class="passage-bar">
+        <div class="passage-titles">
+          <p class="passage-kicker" id="passage-kicker">NASB</p>
+          <h2 id="passage-title">Scripture</h2>
+        </div>
+        <div class="passage-actions">
+          <button type="button" id="passage-reset">This passage</button>
+          <a id="passage-external" href="https://www.biblegateway.com/" target="_blank" rel="noopener noreferrer">Bible Gateway</a>
+          <button type="button" id="passage-close">Close</button>
+        </div>
+      </div>
+      <p class="passage-wait" id="passage-wait">Opening the passage…</p>
+      <iframe id="passage-frame" title="Bible passage on Bible Gateway" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </aside>
+  </div>
+
+  <dialog id="calendar" aria-labelledby="calendar-heading">
+    <form method="dialog" class="calendar-card">
+      <div class="calendar-head">
+        <h2 id="calendar-heading">Choose a day</h2>
+        <button type="submit" class="text-button" value="cancel">Close</button>
+      </div>
+      <label class="search-label">
+        <span>Search titles</span>
+        <input id="search" type="search" placeholder="Worship, prayer, obedience…" autocomplete="off" enterkeyhint="search">
+      </label>
+      <ul class="search-results" id="search-results" hidden></ul>
+      <div class="month-bar">
+        <button type="button" id="month-prev" aria-label="Previous month">‹</button>
+        <p id="month-label"></p>
+        <button type="button" id="month-next" aria-label="Next month">›</button>
+      </div>
+      <div class="weekdays" aria-hidden="true">
+        <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+      </div>
+      <div class="days" id="days"></div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">This reader needs JavaScript to load the daily devotional from utmost.org.</p>
+  </noscript>
+  <script src="js/refs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
