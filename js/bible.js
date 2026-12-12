@@ -146,8 +146,39 @@
     return verses;
   }
 
+  function earliestMarked(marks) {
+    var earliest = 0;
+    Object.keys(marks).forEach(function (key) {
+      var verse = Number(key);
+      if (!earliest || verse < earliest) earliest = verse;
+    });
+    return earliest;
+  }
+
+  /* Last count verses that have text. Short chapters return every verse. */
+  function tailVerses(book, name, chapter, count) {
+    var rows = book[chapter - 1];
+    if (!rows) return [];
+    var picked = [];
+    for (var verse = rows.length; verse >= 1 && picked.length < count; verse -= 1) {
+      var text = rows[verse - 1];
+      if (!text) continue;
+      picked.push({
+        book: name,
+        chapter: chapter,
+        verse: verse,
+        text: text,
+        focus: false,
+        lead: true
+      });
+    }
+    picked.reverse();
+    return picked;
+  }
+
   /* The cited verses, shown inside every chapter they touch. focus is set
-     only when the citation is narrower than that chapter. */
+     only when the citation is narrower than that chapter. When the citation
+     begins before verse 10, the last 10 verses of the previous chapter come first. */
   function chapterContext(bible, reference) {
     var span = parseReference(bible, reference);
     if (!span) return [];
@@ -173,6 +204,11 @@
         });
       }
     });
+    var opening = chapters[0];
+    var earliest = earliestMarked(markedVerses(span.parts, opening));
+    if (earliest && earliest < 10 && opening > 1) {
+      verses = tailVerses(book, span.book, opening - 1, 10).concat(verses);
+    }
     return verses;
   }
 

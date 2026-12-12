@@ -348,6 +348,10 @@
   }
 
   function revealFocus(again) {
+    if (passageText.querySelector(".is-lead")) {
+      passageText.scrollTop = 0;
+      return;
+    }
     var target = passageText.querySelector(".is-focus-start");
     if (!target) {
       passageText.scrollTop = 0;
@@ -383,6 +387,7 @@
         passageText.appendChild(heading);
       }
       var paragraph = document.createElement("p");
+      if (row.lead) paragraph.classList.add("is-lead");
       if (row.focus) {
         var prev = verses[index - 1];
         var next = verses[index + 1];

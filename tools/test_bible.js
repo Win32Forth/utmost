@@ -42,6 +42,15 @@ function context(reference) {
   return chapterContext(bible, cleanRef(reference));
 }
 
+function tailOf(bookName, chapter, count) {
+  const rows = bible.text[bible.books.indexOf(bookName)][chapter - 1];
+  const found = [];
+  for (let verse = rows.length; verse >= 1 && found.length < count; verse -= 1) {
+    if (rows[verse - 1]) found.push(verse);
+  }
+  return found.reverse();
+}
+
 function focusOf(reference) {
   return context(reference).filter((row) => row.focus).map((row) => row.chapter + ":" + row.verse);
 }
@@ -71,17 +80,50 @@ expectContext("John 16:14", (rows, span, focus) => {
     && focus.join() === "16:14";
 });
 expectContext("John 16:13-14", (rows, span, focus) => span.first === "16:1" && focus.join() === "16:13,16:14" && rows.at(-1).verse > 14);
-expectContext("Psalm 37:8", (rows, span, focus) => span.book === "Psalms" && span.chapters.join() === "37" && span.first === "37:1" && focus.join() === "37:8" && rows.at(-1).verse > 8);
+expectContext("Psalm 37:8", (rows, span, focus) => {
+  const lead = tailOf("Psalms", 36, 10);
+  return span.book === "Psalms" && span.chapters.join() === "36,37"
+    && lead.join() === rows.slice(0, lead.length).map((row) => row.verse).join()
+    && rows.slice(0, lead.length).every((row) => row.chapter === 36 && row.lead && !row.focus)
+    && focus.join() === "37:8" && rows.at(-1).verse > 8;
+});
 expectContext("Romans 8:34,27", (rows, span, focus) => span.chapters.join() === "8" && focus.join() === "8:27,8:34");
 expectContext("Matthew 5:27-48", (rows, span, focus) => span.first === "5:1" && focus[0] === "5:27" && focus.at(-1) === "5:48" && focus.length === 22 && rows[0].verse === 1);
 expectContext("John 3:19-38", (rows, span, focus) => span.chapters.join() === "3" && span.first === "3:1" && focus[0] === "3:19" && focus.at(-1) === "3:36" && !focus.includes("3:37"));
 expectContext("Jude 20", (rows, span, focus) => span.book === "Jude" && span.chapters.join() === "1" && span.first === "1:1" && focus.join() === "1:20" && rows.length > 10);
 expectContext("3 John 7", (rows, span, focus) => span.book === "3 John" && focus.join() === "1:7" && rows.length > 5);
-expectContext("Ezekiel 35-36", (rows, span, focus) => span.chapters.join() === "35,36" && span.first === "35:1" && focus.length === 0 && rows.length > 20);
-expectContext("Phil 4", (rows, span, focus) => span.book === "Philippians" && span.chapters.join() === "4" && focus.length === 0 && rows.length > 10);
+expectContext("Ezekiel 35-36", (rows, span, focus) => {
+  const lead = tailOf("Ezekiel", 34, 10);
+  return span.chapters.join() === "34,35,36" && focus.length === 0
+    && lead.join() === rows.slice(0, lead.length).map((row) => row.verse).join()
+    && rows.slice(0, lead.length).every((row) => row.chapter === 34 && row.lead)
+    && rows.some((row) => row.chapter === 35 && row.verse === 1 && !row.lead);
+});
+expectContext("Phil 4", (rows, span, focus) => {
+  const lead = tailOf("Philippians", 3, 10);
+  return span.book === "Philippians" && span.chapters[0] === 3 && span.chapters.includes(4)
+    && focus.length === 0 && lead.length === 10
+    && rows.slice(0, 10).every((row, index) => row.chapter === 3 && row.verse === lead[index] && row.lead);
+});
 expectContext("2 Peter 1", (rows, span, focus) => span.chapters.join() === "1" && focus.length === 0 && rows[0].verse === 1);
 expectContext("Jude", (rows, span, focus) => span.book === "Jude" && focus.length === 0 && rows.length > 10);
 expectContext("Luke 17:36", (rows, span, focus) => span.chapters.join() === "17" && span.first === "17:1" && focus.length === 0 && rows.length > 20);
+expectContext("John 3:3", (rows, span, focus) => {
+  const lead = tailOf("John", 2, 10);
+  return lead.length === 10 && span.chapters.join() === "2,3"
+    && rows[0].chapter === 2 && rows[0].verse === lead[0] && rows[0].lead
+    && focus.join() === "3:3";
+});
+expectContext("John 16:10", (rows, span) => span.chapters.join() === "16" && span.first === "16:1" && rows.every((row) => !row.lead));
+expectContext("John 16:9", (rows, span, focus) => span.chapters[0] === 15 && focus.join() === "16:9" && rows.filter((row) => row.lead).length === 10);
+expectContext("John 1:1", (rows, span, focus) => span.book === "John" && span.chapters.join() === "1" && focus.join() === "1:1" && rows.every((row) => !row.lead));
+expectContext("Genesis 1:1", (rows, span) => span.chapters.join() === "1" && rows.every((row) => !row.lead));
+expectContext("Psalm 118:1", (rows, span, focus) => {
+  const previous = bible.text[bible.books.indexOf("Psalms")][116].filter(Boolean);
+  return previous.length < 10 && span.chapters[0] === 117
+    && rows.filter((row) => row.chapter === 117 && row.lead).length === previous.length
+    && focus.join() === "118:1";
+});
 
 Object.keys(passages).forEach((day) => {
   const item = passages[day];
