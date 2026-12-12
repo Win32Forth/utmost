@@ -58,11 +58,12 @@ html[data-size="5"] { --reading-size: 1.62rem; }
 
 html, body {
   margin: 0;
-  min-height: 100%;
+  height: 100%;
 }
 
 body {
-  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: var(--paper);
@@ -195,6 +196,7 @@ html[data-theme="auto"] .versions button[aria-selected="true"] {
 #reading {
   flex: 1 1 auto;
   min-width: 0;
+  min-height: 0;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -418,6 +420,29 @@ a.verse.is-open {
 .passage-text h3:first-child { margin-top: 0.2rem; }
 
 .passage-text p { margin: 0.28rem 0; }
+
+.passage-text p.is-focus {
+  margin: 0 -0.35rem;
+  padding: 0.12rem 0.55rem 0.12rem 0.7rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.passage-text p.is-focus-start {
+  margin-top: 0.45rem;
+  padding-top: 0.42rem;
+  border-radius: 0 10px 0 0;
+}
+
+.passage-text p.is-focus-end {
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.42rem;
+  border-radius: 0 0 10px 0;
+}
+
+.passage-text p.is-focus-start.is-focus-end {
+  border-radius: 0 10px 10px 0;
+}
 
 .passage-text sup {
   color: var(--accent);

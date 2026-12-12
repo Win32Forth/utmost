@@ -109,6 +109,23 @@
     return { book: name, index: found.index, parts: parts };
   }
 
+  function markedVerses(parts, chapter) {
+    var marks = {};
+    parts.forEach(function (part) {
+      if (part.c !== chapter) return;
+      for (var verse = part.from; verse <= part.to; verse += 1) marks[verse] = true;
+    });
+    return marks;
+  }
+
+  function chapterIsWhole(book, chapter, marks) {
+    var last = lastVerse(book, chapter);
+    for (var verse = 1; verse <= last; verse += 1) {
+      if (!marks[verse]) return false;
+    }
+    return true;
+  }
+
   function versesFor(bible, reference) {
     var span = parseReference(bible, reference);
     if (!span) return [];
@@ -129,8 +146,39 @@
     return verses;
   }
 
+  /* The cited verses, shown inside every chapter they touch. focus is set
+     only when the citation is narrower than that chapter. */
+  function chapterContext(bible, reference) {
+    var span = parseReference(bible, reference);
+    if (!span) return [];
+    var book = bible.text[span.index];
+    var chapters = [];
+    span.parts.forEach(function (part) {
+      if (chapters.indexOf(part.c) === -1) chapters.push(part.c);
+    });
+    var verses = [];
+    chapters.forEach(function (chapter) {
+      var marks = markedVerses(span.parts, chapter);
+      var whole = chapterIsWhole(book, chapter, marks);
+      var rows = book[chapter - 1];
+      for (var verse = 1; verse <= rows.length; verse += 1) {
+        var text = rows[verse - 1];
+        if (!text) continue;
+        verses.push({
+          book: span.book,
+          chapter: chapter,
+          verse: verse,
+          text: text,
+          focus: !whole && !!marks[verse]
+        });
+      }
+    });
+    return verses;
+  }
+
   return {
     parseReference: parseReference,
-    versesFor: versesFor
+    versesFor: versesFor,
+    chapterContext: chapterContext
   };
 });

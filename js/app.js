@@ -347,8 +347,23 @@
     anchor.hidden = false;
   }
 
+  function revealFocus(again) {
+    var target = passageText.querySelector(".is-focus-start");
+    if (!target) {
+      passageText.scrollTop = 0;
+      return;
+    }
+    if (!passageText.clientHeight && !again) {
+      requestAnimationFrame(function () { revealFocus(true); });
+      return;
+    }
+    var top = target.getBoundingClientRect().top - passageText.getBoundingClientRect().top;
+    var offset = Math.min(120, passageText.clientHeight * 0.22);
+    passageText.scrollTop = Math.max(0, passageText.scrollTop + top - offset);
+  }
+
   function paintWeb(data, ref) {
-    var verses = window.UtmostBible.versesFor(data, ref);
+    var verses = window.UtmostBible.chapterContext(data, ref);
     passageText.textContent = "";
     passageWait.hidden = true;
     if (!verses.length) {
@@ -359,7 +374,7 @@
     }
     var book = "";
     var chapter = 0;
-    verses.forEach(function (row) {
+    verses.forEach(function (row, index) {
       if (row.book !== book || row.chapter !== chapter) {
         book = row.book;
         chapter = row.chapter;
@@ -368,6 +383,13 @@
         passageText.appendChild(heading);
       }
       var paragraph = document.createElement("p");
+      if (row.focus) {
+        var prev = verses[index - 1];
+        var next = verses[index + 1];
+        paragraph.className = "is-focus";
+        if (!prev || !prev.focus || prev.chapter !== row.chapter) paragraph.classList.add("is-focus-start");
+        if (!next || !next.focus || next.chapter !== row.chapter) paragraph.classList.add("is-focus-end");
+      }
       var sup = document.createElement("sup");
       sup.textContent = String(row.verse);
       paragraph.appendChild(sup);
@@ -378,7 +400,7 @@
     note.className = "passage-note";
     note.textContent = "World English Bible, public domain.";
     passageText.appendChild(note);
-    passageText.scrollTop = 0;
+    revealFocus(false);
   }
 
   function showWeb(ref) {
