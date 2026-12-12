@@ -3,7 +3,7 @@ const path = require("path");
 const bible = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/web.json"), "utf8"));
 const passages = require("../data/passages.json");
 const { cleanRef, splitReading } = require("../js/refs.js");
-const { versesFor, chapterContext } = require("../js/bible.js");
+const { versesFor, chapterContext, placeFor, stepPlace, chapterLabel } = require("../js/bible.js");
 
 let failed = 0;
 
@@ -118,6 +118,29 @@ expectContext("John 16:10", (rows, span) => span.chapters.join() === "16" && spa
 expectContext("John 16:9", (rows, span, focus) => span.chapters[0] === 15 && focus.join() === "16:9" && rows.filter((row) => row.lead).length === 10);
 expectContext("John 1:1", (rows, span, focus) => span.book === "John" && span.chapters.join() === "1" && focus.join() === "1:1" && rows.every((row) => !row.lead));
 expectContext("Genesis 1:1", (rows, span) => span.chapters.join() === "1" && rows.every((row) => !row.lead));
+function expectPlace(reference, check) {
+  const place = placeFor(bible, cleanRef(reference));
+  const label = chapterLabel(bible, place);
+  const next = stepPlace(bible, place, 1);
+  const previous = stepPlace(bible, place, -1);
+  if (!check(place, label, next, previous)) {
+    failed += 1;
+    console.error("FAIL place", reference, label, place, next, previous);
+  }
+}
+
+expectPlace("John 16:14", (place, label, next, previous) => label === "John 16" && place.from === 16 && place.to === 16 && next.book === "John" && next.from === 17 && previous.book === "John" && previous.from === 15);
+expectPlace("John 21:1", (place, label, next) => label === "John 21" && next.book === "Acts" && next.from === 1);
+expectPlace("Acts 1:1", (place, label, next, previous) => label === "Acts 1" && previous.book === "John" && previous.from === 21);
+expectPlace("Ezekiel 35-36", (place, label, next, previous) => label === "Ezekiel 35\u201336" && place.from === 35 && place.to === 36 && next.from === 37 && previous.from === 34);
+expectPlace("Jude", (place, label, next, previous) => label === "Jude" && place.from === 1 && next.book === "Revelation" && next.from === 1 && previous.book === "3 John");
+expectPlace("Genesis 1:1", (place, label, next, previous) => label === "Genesis 1" && previous === null && next.from === 2);
+expectPlace("Revelation 22", (place, label, next, previous) => {
+  const last = bible.text[bible.books.indexOf("Revelation")].length;
+  return label === "Revelation " + last && place.from === last && next === null && previous.from === last - 1;
+});
+expectPlace("Obadiah", (place, label, next, previous) => label === "Obadiah" && next.book === "Jonah" && next.from === 1 && previous.book === "Amos");
+
 expectContext("Psalm 118:1", (rows, span, focus) => {
   const previous = bible.text[bible.books.indexOf("Psalms")][116].filter(Boolean);
   return previous.length < 10 && span.chapters[0] === 117

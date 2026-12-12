@@ -23,7 +23,9 @@
     passages: {},
     passageUrl: "",
     requestId: 0,
-    searchTimer: 0
+    searchTimer: 0,
+    webPlace: null,
+    webBrowse: false
   };
 
   var reading = document.getElementById("reading");
@@ -45,6 +47,13 @@
   var passageText = document.getElementById("passage-text");
   var passageWait = document.getElementById("passage-wait");
   var passageExternal = document.getElementById("passage-external");
+  var passageNav = document.getElementById("passage-nav");
+  var chapterPrev = document.getElementById("chapter-prev");
+  var chapterNext = document.getElementById("chapter-next");
+  var chapterChoose = document.getElementById("chapter-choose");
+  var chapterPicker = document.getElementById("chapter-picker");
+  var chapterBook = document.getElementById("chapter-book");
+  var chapterGrid = document.getElementById("chapter-grid");
   var webBible = null;
   var webBibleLoad = fetch("data/web.json").then(function (response) {
     if (!response.ok) throw new Error("bible");
@@ -366,8 +375,7 @@
     passageText.scrollTop = Math.max(0, passageText.scrollTop + top - offset);
   }
 
-  function paintWeb(data, ref) {
-    var verses = window.UtmostBible.chapterContext(data, ref);
+  function paintRows(verses) {
     passageText.textContent = "";
     passageWait.hidden = true;
     if (!verses.length) {
@@ -408,7 +416,120 @@
     revealFocus(false);
   }
 
+  function updateChapterNav() {
+    var show = state.bible === "WEB" && !passageEl.hidden;
+    passageNav.hidden = !show;
+    if (!show) return;
+    var place = state.webPlace;
+    if (!place || !webBible) {
+      chapterChoose.textContent = "Choose a chapter";
+      chapterPrev.disabled = true;
+      chapterNext.disabled = true;
+      return;
+    }
+    chapterChoose.textContent = window.UtmostBible.chapterLabel(webBible, place);
+    var previous = window.UtmostBible.stepPlace(webBible, place, -1);
+    var next = window.UtmostBible.stepPlace(webBible, place, 1);
+    chapterPrev.disabled = !previous;
+    chapterNext.disabled = !next;
+  }
+
+  function paintWeb(data, ref) {
+    state.webBrowse = false;
+    state.webPlace = window.UtmostBible.placeFor(data, ref);
+    updateChapterNav();
+    paintRows(window.UtmostBible.chapterContext(data, ref));
+  }
+
+  function showChapter(index, chapter) {
+    if (!webBible || state.bible !== "WEB") return;
+    var name = webBible.books[index];
+    var rows = webBible.text[index][chapter - 1];
+    if (!name || !rows) return;
+    var single = webBible.text[index].length === 1;
+    var ref = single ? name : name + " " + chapter;
+    var url = refs.gatewayUrl(ref, "WEB");
+    state.webBrowse = true;
+    state.webPlace = { index: index, book: name, from: chapter, to: chapter };
+    state.passageUrl = url;
+    document.getElementById("passage-kicker").textContent = "WEB";
+    passageTitle.textContent = ref;
+    passageExternal.href = url;
+    passageEl.hidden = false;
+    passageFrame.hidden = true;
+    passageFrame.src = "about:blank";
+    passageText.hidden = false;
+    var verses = [];
+    for (var verse = 0; verse < rows.length; verse += 1) {
+      if (!rows[verse]) continue;
+      verses.push({
+        book: name,
+        chapter: chapter,
+        verse: verse + 1,
+        text: rows[verse],
+        focus: false
+      });
+    }
+    updateChapterNav();
+    paintRows(verses);
+    paintPassageLinks(ref);
+    document.body.classList.add("passage-open");
+  }
+
+  function moveChapter(delta) {
+    if (!webBible || !state.webPlace) return;
+    var next = window.UtmostBible.stepPlace(webBible, state.webPlace, delta);
+    if (!next) return;
+    showChapter(next.index, next.from);
+  }
+
+  function drawChapters(index) {
+    chapterGrid.textContent = "";
+    var count = webBible.text[index].length;
+    var place = state.webPlace;
+    for (var chapter = 1; chapter <= count; chapter += 1) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "chapter-num";
+      button.textContent = String(chapter);
+      var on = place && place.index === index && chapter >= place.from && chapter <= place.to;
+      button.classList.toggle("is-selected", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      button.addEventListener("click", function () {
+        var chosen = Number(this.textContent);
+        var bookIndex = Number(chapterBook.value);
+        chapterPicker.close();
+        showChapter(bookIndex, chosen);
+      });
+      chapterGrid.appendChild(button);
+    }
+  }
+
+  function openChapterPicker() {
+    var ready = webBible ? Promise.resolve(webBible) : webBibleLoad;
+    ready.then(function (data) {
+      if (!chapterBook.options.length) {
+        data.books.forEach(function (name, index) {
+          var option = document.createElement("option");
+          option.value = String(index);
+          option.textContent = name;
+          chapterBook.appendChild(option);
+        });
+      }
+      var index = state.webPlace ? state.webPlace.index : 0;
+      chapterBook.value = String(index);
+      drawChapters(index);
+      if (typeof chapterPicker.showModal === "function") chapterPicker.showModal();
+      else chapterPicker.setAttribute("open", "");
+      var selected = chapterGrid.querySelector(".is-selected");
+      if (selected) chapterGrid.scrollTop = Math.max(0, selected.offsetTop - chapterGrid.clientHeight / 2);
+    }).catch(function () {});
+  }
+
   function showWeb(ref) {
+    state.webBrowse = false;
+    state.webPlace = null;
+    updateChapterNav();
     passageFrame.hidden = true;
     passageFrame.src = "about:blank";
     passageText.hidden = false;
@@ -440,6 +561,9 @@
     if (state.bible === "WEB") {
       showWeb(ref);
     } else {
+      state.webBrowse = false;
+      state.webPlace = null;
+      updateChapterNav();
       passageText.hidden = true;
       passageText.textContent = "";
       passageFrame.hidden = false;
@@ -461,6 +585,9 @@
     passageText.textContent = "";
     passageWait.hidden = true;
     state.passageUrl = "";
+    state.webPlace = null;
+    state.webBrowse = false;
+    updateChapterNav();
     paintPassageLinks("");
     document.body.classList.remove("passage-open");
   }
@@ -721,7 +848,18 @@
   });
   document.getElementById("passage-close").addEventListener("click", closePassage);
   document.getElementById("passage-reset").addEventListener("click", function () {
+    if (state.bible === "WEB" && state.webBrowse && state.webPlace) {
+      showChapter(state.webPlace.index, state.webPlace.from);
+      return;
+    }
     if (passageTitle.textContent) openPassage(passageTitle.textContent);
+  });
+  chapterPrev.addEventListener("click", function () { moveChapter(-1); });
+  chapterNext.addEventListener("click", function () { moveChapter(1); });
+  chapterChoose.addEventListener("click", openChapterPicker);
+  chapterBook.addEventListener("change", function () {
+    if (!webBible) return;
+    drawChapters(Number(chapterBook.value));
   });
   passageFrame.addEventListener("load", function () {
     if (state.bible === "WEB") return;
@@ -750,15 +888,17 @@
   window.addEventListener("popstate", onRouteChange);
   window.addEventListener("hashchange", onRouteChange);
   window.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && !passageEl.hidden) {
-      closePassage();
+    if (event.key === "Escape") {
+      if (chapterPicker.open || calendar.open) return;
+      if (!passageEl.hidden) closePassage();
       return;
     }
+    if (chapterPicker.open || calendar.open) return;
     var tag = (event.target.tagName || "").toLowerCase();
-    if (tag === "input" || tag === "textarea") return;
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
     if (event.key === "ArrowLeft") document.getElementById("prev").click();
     if (event.key === "ArrowRight") document.getElementById("next").click();
-  });
+  }, true);
 
   applyBible(storageGet("utmost.bible", refs.VERSION));
   applyTheme(storageGet("utmost.theme", "auto"));

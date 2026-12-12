@@ -212,9 +212,50 @@
     return verses;
   }
 
+  function placeFor(bible, reference) {
+    var span = parseReference(bible, reference);
+    if (!span) return null;
+    var from = span.parts[0].c;
+    var to = from;
+    span.parts.forEach(function (part) {
+      if (part.c < from) from = part.c;
+      if (part.c > to) to = part.c;
+    });
+    return { index: span.index, book: span.book, from: from, to: to };
+  }
+
+  function stepPlace(bible, place, delta) {
+    if (!place || !bible) return null;
+    var index = place.index;
+    var chapter = delta < 0 ? place.from : place.to;
+    chapter += delta;
+    if (chapter < 1) {
+      index -= 1;
+      if (index < 0) return null;
+      chapter = bible.text[index].length;
+    } else if (chapter > bible.text[index].length) {
+      index += 1;
+      if (index >= bible.books.length) return null;
+      chapter = 1;
+    }
+    return { index: index, book: bible.books[index], from: chapter, to: chapter };
+  }
+
+  function chapterLabel(bible, place) {
+    if (!place || !bible) return "";
+    var name = bible.books[place.index];
+    var count = bible.text[place.index].length;
+    if (count === 1 && place.from === 1 && place.to === 1) return name;
+    if (place.from === place.to) return name + " " + place.from;
+    return name + " " + place.from + "\u2013" + place.to;
+  }
+
   return {
     parseReference: parseReference,
     versesFor: versesFor,
-    chapterContext: chapterContext
+    chapterContext: chapterContext,
+    placeFor: placeFor,
+    stepPlace: stepPlace,
+    chapterLabel: chapterLabel
   };
 });

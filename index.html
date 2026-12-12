@@ -18,9 +18,23 @@
 </head>
 <body>
   <header class="bar">
-    <div class="brand">
-      <p class="brand-kicker">My Utmost</p>
-      <p class="brand-sub">for His Highest</p>
+    <div class="bar-main">
+      <div class="brand">
+        <p class="brand-kicker">My Utmost</p>
+        <p class="brand-sub">for His Highest</p>
+      </div>
+      <div class="controls">
+        <button type="button" id="prev" aria-label="Previous day">‹</button>
+        <button type="button" id="date-button" aria-haspopup="dialog">
+          <span id="date-label">Today</span>
+        </button>
+        <button type="button" id="next" aria-label="Next day">›</button>
+        <button type="button" id="today">Today</button>
+        <button type="button" id="smaller" aria-label="Smaller text">A−</button>
+        <button type="button" id="larger" aria-label="Larger text">A+</button>
+        <button type="button" id="theme" aria-label="Color theme">Theme</button>
+        <button type="button" id="share" aria-label="Share this reading">Share</button>
+      </div>
     </div>
     <div class="choices">
       <div class="editions" role="tablist" aria-label="Edition">
@@ -37,18 +51,6 @@
         <button type="button" id="bible-nkjv" role="tab" data-version="NKJV" aria-selected="false" aria-label="New King James Version">NKJV</button>
         <button type="button" id="bible-web" role="tab" data-version="WEB" aria-selected="false" aria-label="World English Bible">WEB</button>
       </div>
-    </div>
-    <div class="controls">
-      <button type="button" id="prev" aria-label="Previous day">‹</button>
-      <button type="button" id="date-button" aria-haspopup="dialog">
-        <span id="date-label">Today</span>
-      </button>
-      <button type="button" id="next" aria-label="Next day">›</button>
-      <button type="button" id="today">Today</button>
-      <button type="button" id="smaller" aria-label="Smaller text">A−</button>
-      <button type="button" id="larger" aria-label="Larger text">A+</button>
-      <button type="button" id="theme" aria-label="Color theme">Theme</button>
-      <button type="button" id="share" aria-label="Share this reading">Share</button>
     </div>
   </header>
 
@@ -89,11 +91,29 @@
           <button type="button" id="passage-close">Close</button>
         </div>
       </div>
+      <div class="passage-nav" id="passage-nav" hidden>
+        <button type="button" id="chapter-prev" aria-label="Previous chapter">‹</button>
+        <button type="button" id="chapter-choose" aria-haspopup="dialog" aria-controls="chapter-picker">Choose a chapter</button>
+        <button type="button" id="chapter-next" aria-label="Next chapter">›</button>
+      </div>
       <p class="passage-wait" id="passage-wait">Opening the passage…</p>
       <iframe id="passage-frame" title="Bible passage on Bible Gateway" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <div class="passage-text" id="passage-text" hidden></div>
     </aside>
   </div>
+
+  <dialog id="chapter-picker" aria-labelledby="chapter-picker-heading">
+    <form method="dialog" class="chapter-card">
+      <div class="calendar-head">
+        <h2 id="chapter-picker-heading">Choose a chapter</h2>
+        <button type="submit" class="text-button" value="cancel">Close</button>
+      </div>
+      <label class="search-label" for="chapter-book">Book
+        <select id="chapter-book"></select>
+      </label>
+      <div class="chapter-grid" id="chapter-grid"></div>
+    </form>
+  </dialog>
 
   <dialog id="calendar" aria-labelledby="calendar-heading">
     <form method="dialog" class="calendar-card">
