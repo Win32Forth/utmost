@@ -1,0 +1,136 @@
+/* Local World English Bible lookup. The verse text lives in data/web.json. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.UtmostBible = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  var EXTRA = {
+    "Philippians": ["phil", "php"],
+    "Psalms": ["psalm", "psa", "ps", "pss"],
+    "Song of Solomon": ["song of songs", "canticles", "sol"],
+    "1 Chronicles": ["i chronicles"],
+    "2 Chronicles": ["ii chronicles"],
+    "1 Corinthians": ["i corinthians"],
+    "2 Corinthians": ["ii corinthians"],
+    "1 Thessalonians": ["i thessalonians"],
+    "2 Thessalonians": ["ii thessalonians"],
+    "1 Timothy": ["i timothy"],
+    "2 Timothy": ["ii timothy"],
+    "1 Samuel": ["i samuel"],
+    "2 Samuel": ["ii samuel"],
+    "1 Kings": ["i kings"],
+    "2 Kings": ["ii kings"],
+    "1 Peter": ["i peter"],
+    "2 Peter": ["ii peter"],
+    "1 John": ["i john"],
+    "2 John": ["ii john"],
+    "3 John": ["iii john"]
+  };
+
+  function aliasesFor(bible) {
+    var rows = [];
+    bible.books.forEach(function (name, index) {
+      rows.push({ alias: name.toLowerCase(), index: index });
+      (EXTRA[name] || []).forEach(function (alias) {
+        rows.push({ alias: alias, index: index });
+      });
+    });
+    rows.sort(function (a, b) { return b.alias.length - a.alias.length; });
+    return rows;
+  }
+
+  function matchBook(bible, text) {
+    var lower = String(text || "").toLowerCase();
+    var rows = bible.aliases || aliasesFor(bible);
+    bible.aliases = rows;
+    for (var i = 0; i < rows.length; i += 1) {
+      var alias = rows[i].alias;
+      if (lower.slice(0, alias.length) !== alias) continue;
+      var next = lower.charAt(alias.length);
+      if (next && next !== " ") continue;
+      return { index: rows[i].index, length: alias.length };
+    }
+    return null;
+  }
+
+  function lastVerse(book, chapter) {
+    var verses = book[chapter - 1];
+    return verses ? verses.length : 0;
+  }
+
+  function verseParts(book, chapter, spec) {
+    var last = lastVerse(book, chapter);
+    if (!last || chapter < 1 || chapter > book.length) return null;
+    var parts = [];
+    var pieces = String(spec || "").split(",");
+    for (var i = 0; i < pieces.length; i += 1) {
+      var piece = pieces[i].trim();
+      if (!piece) continue;
+      var match = /^(\d+)(?:\s*-\s*(\d+))?$/.exec(piece);
+      if (!match) return null;
+      var from = Number(match[1]);
+      var to = match[2] ? Number(match[2]) : from;
+      if (to > last) to = last;
+      if (!from || from > to) return null;
+      parts.push({ c: chapter, from: from, to: to });
+    }
+    return parts.length ? parts : null;
+  }
+
+  function parseReference(bible, reference) {
+    var text = String(reference || "").replace(/\s+/g, " ").replace(/[.,;]+$/g, "").trim();
+    var found = matchBook(bible, text);
+    if (!found) return null;
+    var rest = text.slice(found.length).trim();
+    var book = bible.text[found.index];
+    var name = bible.books[found.index];
+    var parts = [];
+    if (!rest) {
+      for (var chapter = 1; chapter <= book.length; chapter += 1) {
+        parts.push({ c: chapter, from: 1, to: lastVerse(book, chapter) });
+      }
+    } else if (book.length === 1 && rest.indexOf(":") === -1) {
+      parts = verseParts(book, 1, rest);
+    } else if (rest.indexOf(":") === -1) {
+      var chapters = /^(\d+)(?:\s*-\s*(\d+))?$/.exec(rest);
+      if (!chapters) return null;
+      var c1 = Number(chapters[1]);
+      var c2 = chapters[2] ? Number(chapters[2]) : c1;
+      if (!c1 || !c2 || c1 > c2 || c2 > book.length) return null;
+      for (var next = c1; next <= c2; next += 1) {
+        parts.push({ c: next, from: 1, to: lastVerse(book, next) });
+      }
+    } else {
+      var located = /^(\d+):(.+)$/.exec(rest);
+      if (!located) return null;
+      parts = verseParts(book, Number(located[1]), located[2]);
+    }
+    if (!parts || !parts.length) return null;
+    return { book: name, index: found.index, parts: parts };
+  }
+
+  function versesFor(bible, reference) {
+    var span = parseReference(bible, reference);
+    if (!span) return [];
+    var book = bible.text[span.index];
+    var verses = [];
+    span.parts.forEach(function (part) {
+      for (var verse = part.from; verse <= part.to; verse += 1) {
+        var text = book[part.c - 1][verse - 1];
+        if (!text) continue;
+        verses.push({
+          book: span.book,
+          chapter: part.c,
+          verse: verse,
+          text: text
+        });
+      }
+    });
+    return verses;
+  }
+
+  return {
+    parseReference: parseReference,
+    versesFor: versesFor
+  };
+});

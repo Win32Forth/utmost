@@ -42,8 +42,17 @@
   var passageEl = document.getElementById("passage");
   var passageTitle = document.getElementById("passage-title");
   var passageFrame = document.getElementById("passage-frame");
+  var passageText = document.getElementById("passage-text");
   var passageWait = document.getElementById("passage-wait");
   var passageExternal = document.getElementById("passage-external");
+  var webBible = null;
+  var webBibleLoad = fetch("data/web.json").then(function (response) {
+    if (!response.ok) throw new Error("bible");
+    return response.json();
+  }).then(function (data) {
+    webBible = data;
+    return data;
+  });
   var calendar = document.getElementById("calendar");
   var daysEl = document.getElementById("days");
   var monthLabel = document.getElementById("month-label");
@@ -338,6 +347,60 @@
     anchor.hidden = false;
   }
 
+  function paintWeb(data, ref) {
+    var verses = window.UtmostBible.versesFor(data, ref);
+    passageText.textContent = "";
+    passageWait.hidden = true;
+    if (!verses.length) {
+      var missing = document.createElement("p");
+      missing.textContent = "That reference is not in the World English Bible.";
+      passageText.appendChild(missing);
+      return;
+    }
+    var book = "";
+    var chapter = 0;
+    verses.forEach(function (row) {
+      if (row.book !== book || row.chapter !== chapter) {
+        book = row.book;
+        chapter = row.chapter;
+        var heading = document.createElement("h3");
+        heading.textContent = row.book + " " + row.chapter;
+        passageText.appendChild(heading);
+      }
+      var paragraph = document.createElement("p");
+      var sup = document.createElement("sup");
+      sup.textContent = String(row.verse);
+      paragraph.appendChild(sup);
+      paragraph.appendChild(document.createTextNode("\u00a0" + row.text));
+      passageText.appendChild(paragraph);
+    });
+    var note = document.createElement("p");
+    note.className = "passage-note";
+    note.textContent = "World English Bible, public domain.";
+    passageText.appendChild(note);
+    passageText.scrollTop = 0;
+  }
+
+  function showWeb(ref) {
+    passageFrame.hidden = true;
+    passageFrame.src = "about:blank";
+    passageText.hidden = false;
+    passageWait.hidden = false;
+    passageWait.textContent = "Opening the passage…";
+    var ready = webBible ? Promise.resolve(webBible) : webBibleLoad;
+    ready.then(function (data) {
+      if (state.bible !== "WEB" || passageTitle.textContent !== ref) return;
+      paintWeb(data, ref);
+    }).catch(function () {
+      if (state.bible !== "WEB" || passageTitle.textContent !== ref) return;
+      passageWait.hidden = true;
+      passageText.textContent = "";
+      var missing = document.createElement("p");
+      missing.textContent = "The World English Bible could not be loaded.";
+      passageText.appendChild(missing);
+    });
+  }
+
   function openPassage(reference, source) {
     var ref = refs.cleanRef(reference);
     if (!ref) return;
@@ -346,9 +409,17 @@
     document.getElementById("passage-kicker").textContent = state.bible;
     passageTitle.textContent = ref;
     passageExternal.href = url;
-    passageWait.hidden = false;
     passageEl.hidden = false;
-    passageFrame.src = url;
+    if (state.bible === "WEB") {
+      showWeb(ref);
+    } else {
+      passageText.hidden = true;
+      passageText.textContent = "";
+      passageFrame.hidden = false;
+      passageWait.hidden = false;
+      passageWait.textContent = "Opening the passage…";
+      passageFrame.src = url;
+    }
     paintPassageLinks(ref);
     document.body.classList.add("passage-open");
     var close = document.getElementById("passage-close");
@@ -357,7 +428,10 @@
 
   function closePassage() {
     passageEl.hidden = true;
+    passageFrame.hidden = false;
     passageFrame.src = "about:blank";
+    passageText.hidden = true;
+    passageText.textContent = "";
     passageWait.hidden = true;
     state.passageUrl = "";
     paintPassageLinks("");
@@ -623,6 +697,7 @@
     if (passageTitle.textContent) openPassage(passageTitle.textContent);
   });
   passageFrame.addEventListener("load", function () {
+    if (state.bible === "WEB") return;
     passageWait.hidden = true;
   });
   document.addEventListener("click", function (event) {

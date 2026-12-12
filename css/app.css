@@ -137,6 +137,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .editions, .versions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.35rem;
 }
 
@@ -393,6 +394,42 @@ a.verse.is-open {
   width: 100%;
   border: 0;
   background: #fff;
+}
+
+#passage-frame[hidden] { display: none; }
+
+.passage-text {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.9rem 1.15rem 1.6rem;
+  font-size: var(--reading-size);
+  line-height: 1.65;
+}
+
+.passage-text[hidden] { display: none; }
+
+.passage-text h3 {
+  margin: 1.1rem 0 0.45rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.passage-text h3:first-child { margin-top: 0.2rem; }
+
+.passage-text p { margin: 0.28rem 0; }
+
+.passage-text sup {
+  color: var(--accent);
+  font-size: 0.72em;
+  padding-right: 0.15rem;
+}
+
+.passage-note {
+  margin-top: 1.2rem;
+  color: var(--muted);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
 }
 
 #calendar {

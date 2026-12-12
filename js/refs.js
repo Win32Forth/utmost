@@ -8,7 +8,8 @@
     NASB: "New American Standard Bible",
     ESV: "English Standard Version",
     KJV: "King James Version",
-    NKJV: "New King James Version"
+    NKJV: "New King James Version",
+    WEB: "World English Bible"
   };
   var VERSION = "NASB";
 

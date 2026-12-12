@@ -39,6 +39,10 @@ if (parsed.searchParams.get("version") !== "NASB" || parsed.searchParams.get("se
     console.error("FAIL version", version, url.toString());
   }
 });
+if (new URL(gatewayUrl("John 16:14", "WEB")).searchParams.get("version") !== "WEB") {
+  failed += 1;
+  console.error("FAIL web version");
+}
 if (new URL(gatewayUrl("John 16:14", "NIV")).searchParams.get("version") !== "NASB") {
   failed += 1;
   console.error("FAIL unknown version");

@@ -1,11 +1,13 @@
-var CACHE = "utmost-shell-v4";
+var CACHE = "utmost-shell-v5";
 var SHELL = [
   "./",
   "./index.html",
   "./css/app.css",
   "./js/refs.js",
+  "./js/bible.js",
   "./js/app.js",
   "./data/passages.json",
+  "./data/web.json",
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png",

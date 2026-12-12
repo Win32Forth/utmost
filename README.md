@@ -2,7 +2,7 @@
 
 A personal daily reader for [My Utmost for His Highest](https://utmost.org/). It runs in the browser on iPhone, iPad, Mac, and any other system that can install or bookmark a web app.
 
-The devotional text is loaded from utmost.org when you open a day. It is not stored in this project. Scripture references open on Bible Gateway in the version you choose: NASB, ESV, KJV, or NKJV. NASB is the default, and the choice is remembered on this device. The passage stays in a panel beside the reading, so a verse link does not leave the devotional.
+The devotional text is loaded from utmost.org when you open a day. It is not stored in this project. Scripture references open beside the reading. NASB, ESV, KJV, and NKJV open on Bible Gateway. WEB is the World English Bible, public domain, stored in this app. NASB is the default, and the choice is remembered on this device.
 
 A **Share** button in the header lets you share the current day's reading with others (using the system share sheet on mobile, or copying the link on desktop).
 
@@ -28,5 +28,7 @@ Days you have already opened stay available if utmost.org cannot be reached. Whi
 
 ```bash
 python3 tools/extract_passages.py
+python3 tools/build_bible.py
 node tools/test_refs.js
+node tools/test_bible.js
 ```
